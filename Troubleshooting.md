@@ -9,6 +9,7 @@ Si el proceso no está corriendo, utiliza
 
 ### 2. ¿Has creado el usuario en postgresql?
 `sudo su - postgres`
+
 `psql -c "create user decide with password 'decide'"`
 `psql -c "create database decide owner decide"`
 
@@ -17,6 +18,7 @@ Si el proceso no está corriendo, utiliza
 2. Abre este archivo y cambia las ips de los servicios a 127.0.0.1 o a localhost
 3. Sustituye en la parte de las configuraciones de la base de datos por:
 `DATABASES = {
+
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'postgres',
