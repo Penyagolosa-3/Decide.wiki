@@ -20,25 +20,25 @@ psql -c "create database decide owner decide"`
 2. Abre este archivo y cambia las ips de los servicios a 127.0.0.1 o a localhost
 3. Sustituye en la parte de las configuraciones de la base de datos por:
 
-> DATABASES = {
+`DATABASES = {
 
->     'default': {
+    'default': {
 
->         'ENGINE': 'django.db.backends.postgresql',
+        'ENGINE': 'django.db.backends.postgresql',
 
->         'NAME': 'postgres',
+        'NAME': 'postgres',
 
->         'USER': 'decide',
+        'USER': 'decide',
 
->         'PASSWORD': 'decide',
+        'PASSWORD': 'decide',
 
->         'HOST': '127.0.0.1',
+        'HOST': '127.0.0.1',
 
->         'PORT': '5432',
+        'PORT': '5432',
 
->     }
+    }
 
-> }
+}`
 
 4. Abre el archivo /decide/settings.py y realiza los mismos cambios
 
