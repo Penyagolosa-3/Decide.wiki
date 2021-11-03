@@ -9,11 +9,11 @@ Si el proceso no está corriendo, utiliza
 
 ### 2. ¿Has creado el usuario en postgresql?
 
-`sudo su - postgres`
+`sudo su - postgres
 
-`psql -c "create user decide with password 'decide'"`
+psql -c "create user decide with password 'decide'"
 
-`psql -c "create database decide owner decide"`
+psql -c "create database decide owner decide"
 
 ### 3. ¿Tienes el mismo usuario que has creado dentro de las configuraciones?
 1. Si no tienes archivo local_settings.py, renombra el archivo local_settings.example.py a local_settings.py
@@ -37,8 +37,6 @@ Si el proceso no está corriendo, utiliza
         'PORT': '5432',
 
     }
-
-}`
 
 4. Abre el archivo /decide/settings.py y realiza los mismos cambios
 
