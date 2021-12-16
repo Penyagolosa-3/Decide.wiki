@@ -26,9 +26,10 @@
 * Acuerdos tomados:
   * Acuerdo 2021-01-01: - El trabajo se repartirá de manera equitativa entre los seis miembros del grupo.
   * Acuerdo 2021-01-02: - En caso de duda con el desarrollo de su tarea que no pueda solucionar, se deberá comunicar inmediatamente al resto del equipo para buscar una solución conjunta en el menor tiempo posible. Obviar este punto supondrá un aviso de tres posibles para emprender acciones con el miembro del grupo. 
-  * Acuerdo 2021-01-03: -  Las reuniones estarán programadas cada semana, el no acudir a una reunión sin causa justificada, supondrá un aviso de tres posibles para emprender acciones con el miembro del grupo. 
+  * Acuerdo 2021-01-03: - Las reuniones estarán programadas cada semana, el no acudir a una reunión sin causa justificada, supondrá un aviso de tres posibles para emprender acciones con el miembro del grupo. 
   * Acuerdo 2021-01-04: - En caso de ausencia no justificada a la hora de realizar una parte de una entrega, supondrá dos avisos de tres posibles para emprender acciones con el miembro del grupo.
   * Acuerdo 2021-01-05: - Para la realización del proyecto, hemos decidido coordinarnos con otros 2 equipos para llevar a cabo una integración de máximo 6 subsistemas. El principal problema ha sido conocer en que trabajará cada equipo y cómo ponernos en contacto los unos con los otros.
+  * Acuerdo 2021-01-06: - Se han decidido los módulos a trabajar y los cambios a realizar en estos módulos.
 ## ACTA 2021-02
 * Asistentes: todos los miembros del equipo.
 * Acuerdos tomados:
