@@ -6,11 +6,11 @@ En nuestro equipo, los miembros están autorizados a crear y asignarse las issue
 Las incidencias se crean antes de comenzar el desarrollo, para dejar claro que es lo que se va a tratar o bien si se encuentran errores, para dejar constancia de ellos y proceder a su solución.
 
 ### Plantilla creación de issues
-* Las relacionadas con algoritmos tienen prioridad 1 y las etiquetas asignadas son Enhancement e Implementation
-* Las relacionadas con los métodos de testeo tienen prioridad 2 y las etiquetas asignadas son Documentation y Enhancement
-* Las relacionadas con los métodos de documentación tienen prioridad 3 y la etiqueta asignada Documentation
-* Las relacionadas con las issues de despliegue tienen prioridad 4 y la etiqueta asignada es Deploy
-* Las relacionadas con solucionar errores de Codacy tienen prioridad 4 y la etiqueta asignada son Bug y Enhancement
+* Las relacionadas con algoritmos tienen prioridad 1 y las etiquetas asignadas son Enhancement e Implementation.
+* Las relacionadas con los métodos de testeo tienen prioridad 2 y las etiquetas asignadas son Documentation y Enhancement.
+* Las relacionadas con los métodos de documentación tienen prioridad 3 y la etiqueta asignada Documentation.
+* Las relacionadas con las issues de despliegue tienen prioridad 4 y la etiqueta asignada es Deploy.
+* Las relacionadas con solucionar errores de Codacy tienen prioridad 4 y la etiqueta asignada son Bug y Enhancement.
 
 ### Elementos de las incidencias
 Al crear las issues, se asignan los siguientes campos:
