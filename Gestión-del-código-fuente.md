@@ -30,7 +30,7 @@ El método sin_paridad(self,options) ha sido completamente implementado
 ## Guía y gestión del repositorio
 ### Ramas
 
-A la hora de trabajar, cada miembro del equipo se creará su propia rama siguiendo la nomenclatura módulo-uvus, para así centrarnos primero en nuestros subsistemas y segundo para que cada componente del equipo pueda trabajar en sus funciones asignadas sin molestar a ningún compañero o que le dificulten el trabajo.
+A la hora de trabajar, cada miembro del equipo se creará su propia rama siguiendo la nomenclatura _módulo-uvus_, para así centrarnos primero en nuestros subsistemas y segundo para que cada componente del equipo pueda trabajar en sus funciones asignadas sin molestar a ningún compañero o que le dificulten el trabajo.
 
 Una vez cada componente realice sus tareas asignadas, el código se corregirá por el resto de miembros del equipo y se hará una puesta en común en la rama develop, en donde se realizarán las pruebas necesarias para ver el funcionamiento en esta rama de todas las funcionalidades.
 
