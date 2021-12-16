@@ -9,8 +9,9 @@
 | [Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan) | [1-10] |
 | [Díaz Nogales, Daniel](https://github.com/kwertyx) | [1-10] |
 | [Escobar Ruesga, José Manuel](https://github.com/Jomer1998) | [1-10] |
-| [Apellidos, nombre](https://github.com/nombredeusuariodegithub) | [1-10] |
-| [Apellidos, nombre](https://github.com/nombredeusuariodegithub) | [1-10] |
+| [Moreno González, Antonio Javier](https://github.com/antmorgon4) | [1-10] |
+| [Muñiz Valverde, Isaac](https://github.com/isamunbal) | [1-10] |
+| [Rodríguez Vidosa, Luis](https://github.com/luirodvid) | [1-10] |
 
 ## Enlaces de interés:
 * [repositorio de código](https://github.com/Penyagolosa-3/Decide.git) 
