@@ -6,26 +6,31 @@
 * Asignatura: Evolución y gestión de la configuración
 
 ## Miembros del grupo
-* [](https://github.com/)
-* [](https://github.com/)
 * [Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan)
+* [Díaz Nogales, Daniel](https://github.com/kwertyx)
+* [Escobar Ruesga, José Manuel](https://github.com/Jomer1998)
+* [Moreno González, Antonio Javier](https://github.com/antmorgon4)
+* [Muñiz Valverde, Isaac](https://github.com/isamunbal)
 * [Rodríguez Vidosa, Luis](https://github.com/luirodvid)
-* [](https://github.com/)
-* [](https://github.com/)
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: TR
-* Total de reuniones presenciales: TRP
-* Total de reuniones virtuales: TRV
-* Total de tiempo empleado en reuniones presenciales: TTRP
+* Total de reuniones: 2
+* Total de reuniones presenciales: 0
+* Total de reuniones virtuales: 2
+* Total de tiempo empleado en reuniones presenciales: 0
 * Total de tiempo empleado en reuniones virtuales: TTRP
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01
-(usar el formato año-identificador para poner número al acta. En dicho identificador se recomienda usar un número incremental. La primera reunión deberá tener los acuerdos tomados para el "acta fundacional" según lo que se refleja en el enunciado del proyecto)
-
-* Asistentes: A, B, C
+* Asistentes: todos los miembros del equipo.
+* Acuerdos tomados:
+  * Acuerdo 2021-01-01: - El trabajo se repartirá de manera equitativa entre los seis miembros del grupo.
+  * Acuerdo 2021-01-02: - En caso de duda con el desarrollo de su tarea que no pueda solucionar, se deberá comunicar inmediatamente al resto del equipo para buscar una solución conjunta en el menor tiempo posible. Obviar este punto supondrá un aviso de tres posibles para emprender acciones con el miembro del grupo. 
+  * Acuerdo 2021-01-03: -  Las reuniones estarán programadas cada semana, el no acudir a una reunión sin causa justificada, supondrá un aviso de tres posibles para emprender acciones con el miembro del grupo. 
+  * Acuerdo 2021-01-04: - En caso de ausencia no justificada a la hora de realizar una parte de una entrega, supondrá dos avisos de tres posibles para emprender acciones con el miembro del grupo.
+  * Acuerdo 2021-01-05: - Para la realización del proyecto, hemos decidido coordinarnos con otros 2 equipos para llevar a cabo una integración de máximo 6 subsistemas. El principal problema ha sido conocer en que trabajará cada equipo y cómo ponernos en contacto los unos con los otros.
+## ACTA 2021-02
+* Asistentes: todos los miembros del equipo.
 * Acuerdos tomados:
   * Acuerdo 2021-01-01: redacción del acuerdo
-  * ..
   * Acuerdo 2021-01-NN: redacción del acuerdo
