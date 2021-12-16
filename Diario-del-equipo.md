@@ -1,5 +1,3 @@
-# Diario del equipo
-
 # Decide-Part-Penyagolosa-3
 * grupo 2
 * Curso escolar: 2021/2022
