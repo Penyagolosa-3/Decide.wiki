@@ -6,9 +6,9 @@
 
 | Miembro | Implicación |
 | ------------- | ------------- |
-| [Apellidos, nombre](https://github.com/nombredeusuariodegithub) | [1-10] |
-| [Apellidos, nombre](https://github.com/nombredeusuariodegithub) | [1-10] |
-| [Apellidos, nombre](https://github.com/nombredeusuariodegithub) | [1-10] |
+| [Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan) | [1-10] |
+| [Díaz Nogales, Daniel](https://github.com/kwertyx) | [1-10] |
+| [Escobar Ruesga, José Manuel](https://github.com/Jomer1998) | [1-10] |
 | [Apellidos, nombre](https://github.com/nombredeusuariodegithub) | [1-10] |
 | [Apellidos, nombre](https://github.com/nombredeusuariodegithub) | [1-10] |
 
