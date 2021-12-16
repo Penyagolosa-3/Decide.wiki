@@ -1,9 +1,9 @@
 # Diario del equipo
 
 # Decide-Part-Penyagolosa-3
-*grupo X (1, 2 o 3 según corresponda)
-*Curso escolar: 2021/2022
-*Asignatura: Evolución y gestión de la configuración
+* grupo X (1, 2 o 3 según corresponda)
+* Curso escolar: 2021/2022
+* Asignatura: Evolución y gestión de la configuración
 
 ## Miembros del grupo
 * [](https://github.com/)
@@ -26,6 +26,6 @@
 
 * Asistentes: A, B, C
 * Acuerdos tomados:
-**Acuerdo 2021-01-01: redacción del acuerdo
-**..
-**Acuerdo 2021-01-NN: redacción del acuerdo
+** Acuerdo 2021-01-01: redacción del acuerdo
+** ..
+** Acuerdo 2021-01-NN: redacción del acuerdo
