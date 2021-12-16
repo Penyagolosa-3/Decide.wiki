@@ -36,9 +36,9 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
 
 ### Integración con otros equipos
 Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar en el que se ha dado la integración: 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
+* [decide-part-penyagolosa-1](https://github.com/nombredeusuariodegithub): Autenticación y censo
+* [decide-part-penyagolosa-2](https://github.com/nombredeusuariodegithub): Votación y cabina 
+* [decide-part-penyagolosa-3](https://github.com/nombredeusuariodegithub): Postprocesado y visualización
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Se sintetizará de un vistazo lo hecho en el trabajo y los datos fundamentales. Se usarán palabras para resumir el proyecto presentado. Contendrá, al menos la siguiente información: 
