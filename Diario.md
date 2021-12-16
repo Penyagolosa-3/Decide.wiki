@@ -17,7 +17,7 @@
 * Total de reuniones: 2
 * Total de reuniones presenciales: 0
 * Total de reuniones virtuales: 2
-* Total de tiempo empleado en reuniones presenciales: TTRP
+* Total de tiempo empleado en reuniones presenciales: 0
 * Total de tiempo empleado en reuniones virtuales: TTRP
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
