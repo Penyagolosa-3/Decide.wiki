@@ -31,5 +31,6 @@
 ## ACTA 2021-02
 * Asistentes: todos los miembros del equipo.
 * Acuerdos tomados:
-  * Acuerdo 2021-01-01: redacción del acuerdo
-  * Acuerdo 2021-01-NN: redacción del acuerdo
+  * Acuerdo 2021-01-01: Asignación de tareas de cara al Milestone 2
+  * Acuerdo 2021-01-02: Gestión de incidencias, de la construcción e integración continua, y del código fuente.
+  * Acuerdo 2021-01-03: Se comienza a redactar los documentos en la wiki del repositorio.
