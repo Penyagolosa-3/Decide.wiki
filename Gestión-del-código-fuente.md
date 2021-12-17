@@ -34,4 +34,4 @@ A la hora de trabajar, cada miembro del equipo se creará su propia rama siguien
 
 Una vez cada componente realice sus tareas asignadas, el código se corregirá por el resto de miembros del equipo y se hará una puesta en común en la rama develop, en donde se realizarán las pruebas necesarias para ver el funcionamiento en esta rama de todas las funcionalidades.
 
-Cuando la rama develop no de ningún error, se subirá al repositorio en común con los otros 3 subsistemas en la rama develop, para probarlo con las funcionalidades realizadas para el resto de módulos antes de hacer merge a la rama master del repositorio común.
+Cuando la rama develop no dé ningún error y complete la funcionalidad requerida, se realizará un merge a la rama master. Desde ahí, se realizará un pull request a la rama develop del repositorio común con los otros 3 subsistemas. Entonces, se procederá a probarlo con las funcionalidades realizadas para el resto de módulos antes de hacer merge a la rama master del repositorio común.
