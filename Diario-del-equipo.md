@@ -7,7 +7,6 @@
 * [Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan)
 * [Díaz Nogales, Daniel](https://github.com/kwertyx)
 * [Escobar Ruesga, José Manuel](https://github.com/Jomer1998)
-* [Moreno González, Antonio Javier](https://github.com/antmorgon4)
 * [Muñiz Valverde, Isaac](https://github.com/isamunbal)
 * [Rodríguez Vidosa, Luis](https://github.com/luirodvid)
 
