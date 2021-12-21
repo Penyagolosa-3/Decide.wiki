@@ -116,6 +116,7 @@ git push heroku master
 
 
 # Despliegue en Docker
+## Cambios y configuraciones
  - Cambio en el docker-compose.yml
 ~~~
 services:
@@ -163,9 +164,11 @@ Y por último la actualización del Dockerfile
 RUN git clone https://github.com/Decide-part-Penyagolosa/Decide.git .
 RUN pip install -r requirementsDocker.txt
 ~~~
+
+## Despliegue
 Una vez realizada las configuraciones oportunas, los últimos pasos a realizar serían:
 ~~~
-heroku create decide-full-tinto-postproc
+heroku create decide
 git push heroku master
 ~~~
 
