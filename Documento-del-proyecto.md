@@ -12,11 +12,7 @@ Tenga en cuenta los siguientes comentarios generales:
 
 * Siempre diferencie claramente las secciones y subsecciones y para ello use etiquetas de encabezado como las que se disponen en los lenguajes tipo _markdown_
 
-# Apartados del documento 
-
-El documento del proyecto tendrá (al menos) que sintetizar los siguientes apartados:
-
-### Indicadores del proyecto
+## Indicadores del proyecto
 
 (_debe dejar enlaces a evidencias que permitan de una forma sencilla analizar estos indicadores, con gráficas y/o con enlaces_)
 
@@ -27,7 +23,7 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 [Escobar Ruesga, José Manuel](https://github.com/Jomer1998)     | HH | XX | YY | ZZ | II | Algoritmo recuento borda (Postprocesado) 
 [Muñiz Valverde, Isaac](https://github.com/isamunbal)           | HH | XX | YY | ZZ | II | Paridad de resultados (Postprocesado) y Sistema D'Hondt (Postprocesado) 
 [Rodríguez Vidosa, Luis](https://github.com/luirodvid)          | HH | XX | YY | ZZ | II | Implementar visualizaciones para diferentes plataformas (Visualización) 
-**TOTAL** | tHH  | tXX | tYY | tZZ | tII | Descripción breve 
+**TOTAL** | tHH  | tXX | tYY | tZZ | tII | Incremento 
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
   * Commits: solo contar los commits hechos por miembros del equipo, no lo commits previos
@@ -36,7 +32,7 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
   * Issues: solo contar las issues gestionadas dentro del proyecto y que hayan sido gestionadas por el equipo
   * Incremento: principal incremento funcional del que se ha hecho cargo el miembro del proyecto
 
-### Integración con otros equipos
+## Integración con otros equipos
 Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar en el que se ha dado la integración: 
 * [decide-part-penyagolosa-1](https://github.com/Decide-Part-Penyagolosa-1/Decide): Autenticación y censo
 * [decide-part-penyagolosa-2](https://github.com/bencrealc/Decide): Votación y cabina 
