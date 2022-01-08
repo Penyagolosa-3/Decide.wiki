@@ -52,7 +52,21 @@ Nuestro trabajo consiste en ofrecer nuevas funcionalidades a los subsistemas de 
 * Implementar visualizaciones para diferentes plataformas (Visualización):
 
 ### Descripción del sistema (1.500 palabras aproximadamente)
-se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
+Los subsistemas mejorados por nuestro equipo de trabajo son los módulos de postprocesado, que se encarga de traducir una lista de números a un resultado coherente con el tipo de votación una vez se ha realizado el recuento, y el de visualización, que es el último módulo del sistema Decide y que se encarga de coger los datos obtenidos tras el postprocesado y representarlos de una manera gráfica y entendible. Nuestros incrementos han consistido en implementar 3 nuevas funciones de postprocesado e implementar 3 nuevos tipos de visualización de resultados.
+
+Para el subsistema de postprocesado tanto como para el de visualización nos hemos enfocado principalmente en los componentes "views.py", "models.py" y "test.py". En "views.py" se han implementado las distintas funciones de postprocesado. En "models.py" se ha creado el modelo de VotingCount que se encargaría de contar los votos anónimamente y asignarle una fecha de creación. Por úlitmo, en "test.py" es donde se han implementado las distintas pruebas para comprobar el correcto funcionamiento tanto de las nuevas funcionalidades como de la propia apliación.
+
+En el framework de Django los views.py llevan a cabo el procesamiento de datos y la lógica de negocio, comúnicandose a su vez con los archivos models.py encargados de funcionar como interfaz entre la aplicación y la base de datos.
+
+Cambios en el proyecto:
+* Implementar el algoritmo Ley D'Hont
+* Implementar método de recuento borda
+* Implementar método de paridad
+* Implementar visualización de información relevante en tiempo real
+* Implementar visualización de gráficas con resultado de las votaciones
+* Implementar visualización de resultados en diferentes plataformas (Discord y Telegram)
+
+
 
 ### Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
