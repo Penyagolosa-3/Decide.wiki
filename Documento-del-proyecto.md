@@ -67,49 +67,51 @@ Cambios en el proyecto:
 * Implementar visualización de resultados en diferentes plataformas (Discord y Telegram)
 
 **Algoritmo Ley D'Hont**
-`    def dhondt(self, options, seats):`
+~~~
+    def dhondt(self, options, seats):
 
-        `"""`
-            `* Definicion: Asigna escaños en las listas electorales`
-            `* Entrada: Json de la votación asignando los escaños según corresponda`
-            `* Salida: Lista de la opciones ordenadas según el número de escaños que posean,`
-            `de mayor a menor`
-        `"""`
+        """
+            * Definicion: Asigna escaños en las listas electorales
+            * Entrada: Json de la votación asignando los escaños según corresponda
+            * Salida: Lista de la opciones ordenadas según el número de escaños que posean,
+            de mayor a menor
+        """
 
-        `#Para cada opcion se le añaden escaños`
-        `for opt in options:`
-            `opt['postproc'] = 0`
+        #Para cada opcion se le añaden escaños
+        for opt in options:
+            opt['postproc'] = 0
 
-        `#Para asignar escaños, se realiza la división entre los vosotros que tiene cada opción y los escaños (inicialmente se divide entre 1)`
-        `#El mayor cociente se lleva el escaño`
-        `for i in range(seats):`
-            `max(options, `
-                `key = lambda x : x['votes'] / (x['postproc'] + 1.0))['postproc'] += 1`
+        #Para asignar escaños, se realiza la división entre los vosotros que tiene cada opción y los escaños (inicialmente se divide entre 1)
+        #El mayor cociente se lleva el escaño
+        for i in range(seats):
+            max(options, 
+                key = lambda x : x['votes'] / (x['postproc'] + 1.0))['postproc'] += 1
 
-        `#Se ordenan las opciones según los escaños`
-        `options.sort(key=lambda x: -x['postproc'])`
-        `out = options`
+        #Se ordenan las opciones según los escaños
+        options.sort(key=lambda x: -x['postproc'])
+        out = options
 
-        `a = len(options)-1`
-        `b = 0`
-        `c = True`
+        a = len(options)-1
+        b = 0
+        c = True
 
-        `while b < a:`
-            `if(options[b]['votes'] == options[b+1]['votes'] and options[b]['votes'] == 0):`
-                `c = True`
-            `else:`
-                `c=False`
-                `break`
-            `b = b+1`
+        while b < a:
+            if(options[b]['votes'] == options[b+1]['votes'] and options[b]['votes'] == 0):
+                c = True
+            else:
+                c=False
+                break
+            b = b+1
         
-        `if(seats == 0):`
-            `out = {'message': 'Los escaños son insuficientes'}`
-        `elif(c == True):`
-            `out = {'message': 'No hay votos'}`
-        `elif(len(options) < 2):`
-            `out = {'message': 'No hay opciones suficientes'}`
+        if(seats == 0):
+            out = {'message': 'Los escaños son insuficientes'}
+        elif(c == True):
+            out = {'message': 'No hay votos'}
+        elif(len(options) < 2):
+            out = {'message': 'No hay opciones suficientes'}
 
-        `return out`
+        return out
+~~~
 
 **Método de recuento borda**
 
