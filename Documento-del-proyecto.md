@@ -44,7 +44,9 @@ Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Nuestro trabajo consiste en ofrecer nuevas funcionalidades a los subsistemas de postprocesado de una votación y de visualización. El procedimiento de postprocesado consiste en evaluar los resultados de una votación y asignarle una puntuación a los resultados finales, mientras que el módulo de visualización nos permite visualizar el estado de una votación que no comenzada, en curso o finalizada. El proyecto ha sido dividido en 6 propuestas de cambio principales, una por cada miembro del equipo. Las nuevas implementaciones consisten en lo siguiente:
-*
+* Paridad de resultados: este método se encarga de ordenar los resultados teniendo siempre en cuenta que debe haber una proporción entre el 60% y 40% de representación masculina y femenina.
+* Sistema d'Hondt: Sistema d'Hondt es un método para asignar escaños en las listas electorales. Se caracteriza por dividir sucesivamente los totales de los votos obtenidos por los distintos partidos y asignando los escaños a los promedios más altos.
+* Algoritmo recuento borda: proceso electoral, cuyo algoritmo consiste en elegir un número n igual o inferior al número de candidatos. Cada elector hace una lista de n candidatos por orden de preferencia. Al primero de la lista se le atribuyen n puntos, al segundo n - 1 y así sucesivamente, hasta el n de la lista al que se asigna 1 punto. El resultado de cada candidato es la suma de los puntos que haya obtenido. Será elegido el o los candidatos que obtengan mayor número de puntos.
 
 
 ### Descripción del sistema (1.500 palabras aproximadamente)
