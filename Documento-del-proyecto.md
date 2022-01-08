@@ -22,7 +22,7 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
-[Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan)  | HH | XX | YY | ZZ | II | Descripción breve 
+[Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan)  | HH | XX | YY | ZZ | II | Implementar visualizaciones para diferentes plataformas (Visualización) 
 [Díaz Nogales, Daniel](https://github.com/kwertyx)              | HH | XX | YY | ZZ | II | Descripción breve 
 [Escobar Ruesga, José Manuel](https://github.com/Jomer1998)     | HH | XX | YY | ZZ | II | Descripción breve 
 [Muñiz Valverde, Isaac](https://github.com/isamunbal)           | HH | XX | YY | ZZ | II | Descripción breve 
