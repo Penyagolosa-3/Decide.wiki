@@ -33,3 +33,13 @@
   * Acuerdo 2021-01-01: Asignación de tareas de cara al Milestone 2
   * Acuerdo 2021-01-02: Gestión de incidencias, de la construcción e integración continua, y del código fuente.
   * Acuerdo 2021-01-03: Se comienza a redactar los documentos en la wiki del repositorio.
+## ACTA 2022-01
+* Asistentes: todos los miembros del equipo.
+* Acuerdos tomados: 
+  * Acuerdo 2021-01-01: Asignación de tareas de cara al Milestone 3
+  * Acuerdo 2022-01-02: Terminar de redactar los documentos de la wiki
+## ACTA 2022-02
+* Asistentes: todos los miembros del equipo.
+* Acuerdos tomados: 
+  * Acuerdo 2022-02-01: Comprobar todas la funcionalidad implementada
+  * Acuerdo 2022-02-01: Integrar los subsistemas con el resto de grupos
