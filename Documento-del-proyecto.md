@@ -20,9 +20,9 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
 
 ## Integración con otros equipos
 Decidimos integrarnos con otros dos equipos, debido a que queríamos aspirar la máxima nota posible, y veíamos que podíamos complementar nuestro trabjao con los módulos que implementaban. Los equipos que nos integramos finalmente son los siguientes:
-* [decide-part-penyagolosa-1](https://github.com/Decide-Part-Penyagolosa-1/Decide): Autenticación y censo
-* [decide-part-penyagolosa-2](https://github.com/bencrealc/Decide): Votación y cabina 
-* [decide-part-penyagolosa-3](https://github.com/Penyagolosa-3/Decide): Postprocesado y visualización
+* [decide-part-penyagolosa-1](https://github.com/Decide-Part-Penyagolosa-1/Decide): Autenticación y censo.
+* [decide-part-penyagolosa-2](https://github.com/bencrealc/Decide): Votación y cabina.
+* [decide-part-penyagolosa-3](https://github.com/Penyagolosa-3/Decide): Postprocesado y visualización.
 La integración se ha llevado a cabo en el siguiente [repositorio de GitHub](https://github.com/Decide-part-Penyagolosa/Decide), realizando las comunicaciones más informales mediante un grupo de WhatsApp, y llevando a cabo las reuniones pertinentes a través de un servidor de Discord.
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
