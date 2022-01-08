@@ -3,6 +3,8 @@ Los integrantes del subsistema utilizan este repositorio, el cual es un fork del
 
 Los commits tienen un apartado indicando cuales han sido los tests que GitHub Actions ha pasado y cuales no. Si todos los tests tienen un resultado satisfactorio, se procede a realizar una build en GitHub Actions para el despliegue en Heroku.
 
+[**Nota:** Dentro del workflow de GitHub Actions no es posible ejecutar las pruebas del módulo de visualización, debido a que se produce error en uno de los tests al intentar abrir el navegador Chrome (al cual intenta acceder en una carpeta local). Por lo tanto, solo se podrán probar los tests de postprocesado en dicho workflow.]
+
 
 ## Herramientas usadas
 
