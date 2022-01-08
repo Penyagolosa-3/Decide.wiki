@@ -22,11 +22,11 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
-[Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan)  | HH | XX | YY | ZZ | II | Implementar visualizaciones para diferentes plataformas (Visualización) 
-[Díaz Nogales, Daniel](https://github.com/kwertyx)              | HH | XX | YY | ZZ | II | Descripción breve 
-[Escobar Ruesga, José Manuel](https://github.com/Jomer1998)     | HH | XX | YY | ZZ | II | Descripción breve 
-[Muñiz Valverde, Isaac](https://github.com/isamunbal)           | HH | XX | YY | ZZ | II | Descripción breve 
-[Rodríguez Vidosa, Luis](https://github.com/luirodvid)          | HH | XX | YY | ZZ | II | Descripción breve 
+[Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan)  | HH | XX | YY | ZZ | II | Mostrar gráficas y estudios de datos (Visualización) 
+[Díaz Nogales, Daniel](https://github.com/kwertyx)              | HH | XX | YY | ZZ | II | Mostrar información relevante en tiempo real (Visualización) 
+[Escobar Ruesga, José Manuel](https://github.com/Jomer1998)     | HH | XX | YY | ZZ | II | Algoritmo recuento borda (Postprocesado) 
+[Muñiz Valverde, Isaac](https://github.com/isamunbal)           | HH | XX | YY | ZZ | II | Paridad de resultados (Postprocesado) y Sistema D'Hondt (Postprocesado) 
+[Rodríguez Vidosa, Luis](https://github.com/luirodvid)          | HH | XX | YY | ZZ | II | Implementar visualizaciones para diferentes plataformas (Visualización) 
 **TOTAL** | tHH  | tXX | tYY | tZZ | tII | Descripción breve 
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
