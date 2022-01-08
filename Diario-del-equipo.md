@@ -42,4 +42,5 @@
 * Asistentes: todos los miembros del equipo.
 * Acuerdos tomados: 
   * Acuerdo 2022-02-01: Comprobar todas la funcionalidad implementada
-  * Acuerdo 2022-02-01: Integrar los subsistemas con el resto de grupos
+  * Acuerdo 2022-02-01: Comprobar que todos los tests ejecutan correctamente
+  * Acuerdo 2022-03-01: Integrar los subsistemas con el resto de grupos
