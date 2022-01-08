@@ -19,10 +19,11 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
   * Incremento: principal incremento funcional del que se ha hecho cargo el miembro del proyecto
 
 ## Integración con otros equipos
-Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar en el que se ha dado la integración: 
+Decidimos integrarnos con otros dos equipos, debido a que queríamos aspirar la máxima nota posible, y veíamos que podíamos complementar nuestro trabjao con los módulos que implementaban. Los equipos que nos integramos finalmente son los siguientes:
 * [decide-part-penyagolosa-1](https://github.com/Decide-Part-Penyagolosa-1/Decide): Autenticación y censo
 * [decide-part-penyagolosa-2](https://github.com/bencrealc/Decide): Votación y cabina 
 * [decide-part-penyagolosa-3](https://github.com/Penyagolosa-3/Decide): Postprocesado y visualización
+La integración se ha llevado a cabo en el siguiente [repositorio de GitHub](https://github.com/Decide-part-Penyagolosa/Decide), realizando las comunicaciones más informales mediante un grupo de WhatsApp, y llevando a cabo las reuniones pertinentes a través de un servidor de Discord.
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Nuestro trabajo consiste en ofrecer nuevas funcionalidades a los subsistemas de postprocesado de una votación y de visualización. El procedimiento de postprocesado consiste en evaluar los resultados de una votación y asignarle una puntuación a los resultados finales, mientras que el módulo de visualización nos permite visualizar el estado de una votación que no comenzada, en curso o finalizada. El proyecto ha sido dividido en 6 propuestas de cambio principales, una por cada miembro del equipo. Las nuevas implementaciones consisten en lo siguiente:
