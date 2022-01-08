@@ -45,7 +45,7 @@ Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Nuestro trabajo consiste en ofrecer nuevas funcionalidades a los subsistemas de postprocesado de una votación y de visualización. El procedimiento de postprocesado consiste en evaluar los resultados de una votación y asignarle una puntuación a los resultados finales, mientras que el módulo de visualización nos permite visualizar el estado de una votación que no comenzada, en curso o finalizada. El proyecto ha sido dividido en 6 propuestas de cambio principales, una por cada miembro del equipo. Las nuevas implementaciones consisten en lo siguiente:
 * Paridad de resultados (Postprocesado): este método se encarga de ordenar los resultados teniendo siempre en cuenta que debe haber una proporción entre el 60% y 40% de representación masculina y femenina.
-* Sistema d'Hondt (Postprocesado): Sistema d'Hondt es un método para asignar escaños en las listas electorales. Se caracteriza por dividir sucesivamente los totales de los votos obtenidos por los distintos partidos y asignando los escaños a los promedios más altos.
+* Sistema D'Hondt (Postprocesado): Sistema D'Hondt es un método para asignar escaños en las listas electorales. Se caracteriza por dividir sucesivamente los totales de los votos obtenidos por los distintos partidos y asignando los escaños a los promedios más altos.
 * Algoritmo recuento borda (Postprocesado): proceso electoral, cuyo algoritmo consiste en elegir un número n igual o inferior al número de candidatos. Cada elector hace una lista de n candidatos por orden de preferencia. Al primero de la lista se le atribuyen n puntos, al segundo n - 1 y así sucesivamente, hasta el n de la lista al que se asigna 1 punto. El resultado de cada candidato es la suma de los puntos que haya obtenido. Será elegido el o los candidatos que obtengan mayor número de puntos.
 * Mostrar gráficas y estudios de datos (Visualización): Consiste en mostrar gráficamente los resultados de las votaciones para cada una de las distintas opciones permitidas. También se muestra una gráfica donde se pueden observar los resultados de los votos por franjas horarias.
 * Mostrar información relevante en tiempo real (Visualización): A la hora de realizar una votación, se realiza un recuento anónimo  a la opción de la votación y esta información es actualizada en vivo en la interfaz de la visualización de una votación que aún no ha terminado.
@@ -59,14 +59,14 @@ Para el subsistema de postprocesado tanto como para el de visualización nos hem
 En el framework de Django los views.py llevan a cabo el procesamiento de datos y la lógica de negocio, comúnicandose a su vez con los archivos models.py encargados de funcionar como interfaz entre la aplicación y la base de datos.
 
 Cambios en el proyecto:
-* Implementar el algoritmo Ley D'Hont
+* Implementar el algoritmo Ley D'Hondt
 * Implementar método de recuento borda
 * Implementar método de paridad
 * Implementar visualización de información relevante en tiempo real
 * Implementar visualización de gráficas con resultado de las votaciones
 * Implementar visualización de resultados en diferentes plataformas (Discord y Telegram)
 
-**Algoritmo Ley D'Hont**
+**Algoritmo Ley D'Hondt**
 ~~~
     def dhondt(self, options, seats):
 
@@ -112,8 +112,441 @@ Cambios en el proyecto:
 
         return out
 ~~~
+* Tests del algoritmo Ley D'Hondt:
+~~~
+def test_dhondt(self):
+        
+        data = {
+            "type": "DHONDT",
+            "seats": 8,
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 5 },
+                { "option": "Option 2", "number": 2, "votes": 0 },
+                { "option": "Option 3", "number": 3, "votes": 3 },
+                { "option": "Option 4", "number": 4, "votes": 2 },
+                { "option": "Option 5", "number": 5, "votes": 5 },
+                { "option": "Option 6", "number": 6, "votes": 1 },
+            ]
+        }
+
+        expected_result = [
+            { "option": "Option 1", "number": 1, "votes": 5, "postproc": 3 },
+            { "option": "Option 5", "number": 5, "votes": 5, "postproc": 3 },
+            { "option": "Option 3", "number": 3, "votes": 3, "postproc": 1 },
+            { "option": "Option 4", "number": 4, "votes": 2, "postproc": 1 },
+            { "option": "Option 2", "number": 2, "votes": 0, "postproc": 0 },
+            { "option": "Option 6", "number": 6, "votes": 1, "postproc": 0 },
+        ]
+
+        data = {
+            "type": "DHONDT",
+            "seats": 10,
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 20 },
+                { "option": "Option 2", "number": 2, "votes": 11 },
+                { "option": "Option 3", "number": 3, "votes": 0 },
+                { "option": "Option 4", "number": 4, "votes": 10 },
+                { "option": "Option 5", "number": 5, "votes": 5 },
+            ]
+        }
+        
+        expected_result = [
+            { "option": "Option 1", "number": 1, "votes": 20, "postproc": 5 },
+            { "option": "Option 2", "number": 2, "votes": 11, "postproc": 2 },
+            { "option": "Option 4", "number": 4, "votes": 10, "postproc": 2 },
+            { "option": "Option 5", "number": 5, "votes": 5, "postproc": 1 },
+            { "option": "Option 3", "number": 3, "votes": 0, "postproc": 0 },
+        ]
+   
+        response = self.client.post("/postproc/", data, format="json")
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def test_dhondt_error(self):
+        """
+            * Definicion: Test negativo que no recibe escaños
+            * Entrada: Votacion
+                - Number: id del partido
+                - Option: nombre de la opcion
+                - Votes: Numero de votos que recibe en la votación
+            * Salida: Codigo 200 con mensaje de que no hay escaños suficientes para repartir
+        """
+
+        data = {
+            "type": "DHONDT",
+            "seats": 0,
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 10 },
+                { "option": "Option 2", "number": 2, "votes": 0 },
+                { "option": "Option 3", "number": 3, "votes": 0 },
+                { "option": "Option 4", "number": 4, "votes": 1 },
+                { "option": "Option 5", "number": 5, "votes": 4 },
+                { "option": "Option 6", "number": 6, "votes": 2 },
+            ]
+        }
+         
+        expected_result = {
+            'message': 'Los escaños son insuficientes'
+        }
+        
+        response = self.client.post("/postproc/", data, format="json")
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def test_dhondt_mal(self):
+        """
+            * Definicion: Test negativo que no recibe escaños
+            * Entrada: Votacion
+                - Number: id del partido
+                - Option: nombre de la opcion
+                - Votes: Numero de votos que recibe en la votación
+            * Salida: Codigo 404
+        """
+
+        data = {
+            "type": "DHONDT",
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 10 },
+                { "option": "Option 2", "number": 2, "votes": 0 },
+                { "option": "Option 3", "number": 3, "votes": 0 },
+                { "option": "Option 4", "number": 4, "votes": 1 },
+                { "option": "Option 5", "number": 5, "votes": 4 },
+                { "option": "Option 6", "number": 6, "votes": 2 },
+            ]
+        }
+           
+        response = self.client.post('/postproci/', data, format='json')
+        self.assertEqual(response.status_code, 404)
+~~~
+~~~
+    def test_dhondt_noVotes(self):
+        """
+            * Definición: Test negativo que no recibe votos
+            * Entrada: Votación
+                - Number: id del partido
+                - Option: nombre de la opción
+                - Votes: Numero de votos que recibe en la votación
+            * Salida: Código 200 con los datos de entrada junto con el postprocesado, de forma
+            que ningún partido recibe escaños
+        """
+
+        data = {
+            "type": "DHONDT",
+            "seats": 8,
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 0 },
+                { "option": "Option 2", "number": 2, "votes": 0 },
+                { "option": "Option 3", "number": 3, "votes": 0 },
+                { "option": "Option 4", "number": 4, "votes": 0 },
+                { "option": "Option 5", "number": 5, "votes": 0 },
+                { "option": "Option 6", "number": 6, "votes": 0 },
+            ]
+        }
+         
+        expected_result = {
+            'message': 'No hay votos'
+        }
+   
+        response = self.client.post("/postproc/", data, format="json")
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
 
 **Método de recuento borda**
+~~~
+    def groups(self, options):
+
+        """
+            * Definición: Agrupa cada opción segun su grupo de votación
+            * Entrada: Json de la votación
+            * Salida: Diccionario cuya llave son los grupos de votación y el valor listas de opciones
+        """
+
+        groups = set()
+        grpOptions = {}
+
+        # Obtención de grupos
+        for opt in options:
+            groups.add(opt["group"])
+        
+        # Inicialización de lista de opciones
+        for group in groups:
+            grpOptions[group] = []
+        
+        # Categorización de opciones por grupo
+        for opt in options:
+            grpOptions[opt.get("group")].append(opt)
+        
+        return grpOptions
+
+    
+    def borda(self, options):
+
+        """
+            * Definicion: Aplica el algoritmo de recuento Borda
+            * Entrada: Json de la votación
+            * Salida: Lista de candidatos con un nuevo parámetro que supone el valor de sus votos tras aplicar borda
+        """
+
+        # Comprobamos que las opciones tienen el atributo groups, habiendo al menos 2 opciones
+        if(len(options) < 2):
+            res = {'message': 'No hay opciones suficientes para agrupar'}
+        elif not 'group' in options[0]:
+            res = {'message': 'Los votos no se pueden agrupar'}
+        else:
+            for opt in options:
+                # Añadimos a todas las opciones el atributo 'total'
+                opt['postproc'] = 0
+        
+            #Agrupamos las opciones según el grupo de votación al que pertenezcan
+            grp = self.groups(options)
+            res = []
+
+            for g in grp:
+                #Ordenamos las opciones según el número de votos
+                lista = sorted(grp[g], key = lambda x:x["votes"])
+                votosTotales = 0
+
+                #Obtenemos la suma todos los votos
+                for lis in lista:
+                    votosTotales +=  lis["votes"]
+                
+                contador = 1
+
+                # Se aplica el algoritmo de borda
+                for l in lista:
+                    puntuacion = votosTotales * contador
+                    l['postproc'] = puntuacion
+                    res.append(l)
+                    contador += 1
+                
+            # Tras aplicar el algoritmo, se ordenan las opciones según su puntuación total
+            res.sort(key=lambda x:x['postproc'], reverse=True)
+
+        return Response(res) 
+~~~
+* Tests del método de recuento borda:
+~~~
+    def test_borda(self):
+        """
+            * Definición: Test que verifica que el algoritmo borda funciona correctamente
+            * Entrada: Votación
+                - Number: id de la opción
+                - Option: Nombre de la opción
+                - Votes: Número de votos que recibe en la votación
+                - Group: Grupo de votación al que pertenece
+            * Salida: Los datos de entrada con un nuevo parámetro llamado postproc
+            que supone el valor de esa opción tras aplicar el algoritmo
+        """        
+        data = {
+            "type": "BORDA",	
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 3, "group":"g1" },
+                { "option": "Option 2", "number": 2, "votes": 26, "group":"g1" },
+                { "option": "Option 3", "number": 3, "votes": 9, "group":"g1" },
+                { "option": "Option 1", "number": 4, "votes": 12, "group":"g2" },
+                { "option": "Option 2", "number": 5, "votes": 7, "group":"g2" },
+                { "option": "Option 3", "number": 6, "votes": 2, "group":"g2" }
+            ]
+        }
+        expected_result = [
+                { "option": "Option 2", "number": 2, "votes": 26, "group":"g1", "postproc": 114},
+                { "option": "Option 3", "number": 3, "votes": 9, "group":"g1", "postproc": 76},
+                { "option": "Option 1", "number": 4, "votes": 12, "group":"g2", "postproc": 63},
+                { "option": "Option 2", "number": 5, "votes": 7, "group":"g2", "postproc": 42},
+                { "option": "Option 1", "number": 1, "votes": 3, "group":"g1", "postproc": 38},
+                { "option": "Option 3", "number": 6, "votes": 2, "group":"g2", "postproc": 21}
+                
+            ]
+
+        response = self.client.post("/postproc/", data, format="json")
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def test_bordaWrongPath(self):
+        """
+            * Definición: Test que verifica que obtenemos un not found al realizar
+            un post a una página que no existe
+            * Entrada: Votación
+                - Number: id del partido
+                - Option: Nombre de la opción
+                - Votes: Número de votos que recibe en la votación
+                - Group: Grupo de votación al que pertenece
+            * Salida: 404, not found
+        """        
+        data = {
+            "type": "BORDA",	
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 3, "group":"g1" },
+                { "option": "Option 2", "number": 2, "votes": 26, "group":"g1" },
+                { "option": "Option 3", "number": 3, "votes": 9, "group":"g1" },
+                { "option": "Option 1", "number": 4, "votes": 12, "group":"g2" },
+                { "option": "Option 2", "number": 5, "votes": 7, "group":"g2" },
+                { "option": "Option 3", "number": 6, "votes": 2, "group":"g2" }  
+            ]
+        }
+
+        response = self.client.post("/postprocesado/", data, format="json")
+        self.assertEqual(response.status_code, 404)
+~~~
+~~~
+    def test_bordaNoType(self):
+        """
+            * Definición: Test donde no se especifica type en el json de entrada
+            * Entrada: Votación
+                - Number: id del partido
+                - Option: Nombre de la opción
+                - Votes: Número de votos que recibe en la votación
+                - Group: Grupo de votación al que pertenece
+            * Salida: Los datos de entrada tras aplicarle el type por defecto
+            (es decir, la función identity)
+        """        
+        data = {	
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 10, "group":"g1" },
+                { "option": "Option 2", "number": 2, "votes": 7, "group":"g1" },
+                { "option": "Option 3", "number": 3, "votes": 8, "group":"g1" }
+                ]
+        }
+
+        expected_result = [
+            { "option": "Option 1", "number": 1, "votes": 10, "group":"g1", "postproc":10},
+            { "option": "Option 3", "number": 3, "votes": 8, "group":"g1" , "postproc":8},
+            { "option": "Option 2", "number": 2, "votes": 7, "group":"g1" , "postproc":7} 
+            ]
+
+        response = self.client.post("/postproc/", data, format="json")
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def test_bordaGrupoUnico(self):
+        """
+            * Definición: Test donde solo existe un grupo de votación
+            * Entrada: Votación
+                - Number: id del partido
+                - Option: Nombre de la opcion
+                - Votes: Número de votos que recibe en la votación
+                - Group: Grupo de votación al que pertenece
+            * Salida: Los datos de entrada con un nuevo parámetro llamado postproc
+            que supone el valor de esa opción tras aplicar el algoritmo
+        """        
+        data = {
+            "type": "BORDA",	
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 10, "group":"g1" },
+                { "option": "Option 2", "number": 2, "votes": 7, "group":"g1" },
+                { "option": "Option 3", "number": 3, "votes": 8, "group":"g1" }
+                 ]
+        }
+
+        expected_result = [
+
+                { "option": "Option 1", "number": 1, "votes": 10, "group":"g1", "postproc":75 },
+                { "option": "Option 3", "number": 3, "votes": 8, "group":"g1", "postproc": 50},
+                { "option": "Option 2", "number": 2, "votes": 7, "group":"g1", "postproc":25}   
+            ]
+
+        response = self.client.post("/postproc/", data, format="json")
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def test_bordaNoGroup(self):
+        """
+            * Definición: Test donde los votos no están agrupados
+            * Entrada: Votación
+                - Number: id del partido
+                - Option: Nombre de la opción
+                - Votes: Número de votos que recibe en la votación
+            * Salida: Mensaje de error, indicando que no es posible
+            agrupar los votos
+        """
+
+        data = {
+            "type": "BORDA",	
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 5},
+                { "option": "Option 2", "number": 2, "votes": 10},
+                { "option": "Option 3", "number": 3, "votes": 7},
+                { "option": "Option 1", "number": 4, "votes": 8},
+                { "option": "Option 2", "number": 5, "votes": 3},
+                { "option": "Option 3", "number": 6, "votes": 2} 
+            ]
+        }
+
+        expected_result = {'message': 'Los votos no se pueden agrupar'}
+
+        response = self.client.post("/postproc/", data, format="json")
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def test_bordaPos2(self):
+        """
+            * Definición: Test que verifica que el algoritmo borda funciona correctamente
+            con más opciones y más grupos de votación
+            * Entrada: Votación
+                - Number: id de la opción
+                - Option: Nombre de la opción
+                - Votes: Número de votos que recibe en la votación
+                - Group: Grupo de votación al que pertenece
+            * Salida: Los datos de entrada con un nuevo parámetro llamado postproc
+            que supone el valor de esa opción tras aplicar el algoritmo
+        """        
+
+        data = {
+            "type": "BORDA",	
+            "options": [
+                { "option": "Option 1", "number": 1, "votes": 105, "group":"g1" },
+                { "option": "Option 2", "number": 2, "votes": 453, "group":"g1" },
+                { "option": "Option 3", "number": 3, "votes": 242, "group":"g1" },
+                { "option": "Option 1", "number": 4, "votes": 67, "group":"g2" },
+                { "option": "Option 2", "number": 5, "votes": 23, "group":"g2" },
+                { "option": "Option 3", "number": 6, "votes": 45, "group":"g2" },
+                { "option": "Option 1", "number": 7, "votes": 230, "group":"g3" },
+                { "option": "Option 2", "number": 8, "votes": 334, "group":"g3" },
+                { "option": "Option 3", "number": 9, "votes": 234, "group":"g3" }
+                
+            ]
+        }
+        expected_result = [
+                { "option": "Option 2", "number": 2, "votes": 453, "group":"g1", "postproc":2400},
+                { "option": "Option 2", "number": 8, "votes": 334, "group":"g3", "postproc":2394},
+                { "option": "Option 3", "number": 3, "votes": 242, "group":"g1", "postproc":1600},
+                { "option": "Option 3", "number": 9, "votes": 234, "group":"g3", "postproc":1596},
+                { "option": "Option 1", "number": 1, "votes": 105, "group":"g1", "postproc":800},
+                { "option": "Option 1", "number": 7, "votes": 230, "group":"g3", "postproc":798},
+                { "option": "Option 1", "number": 4, "votes": 67, "group":"g2","postproc":405},
+                { "option": "Option 3", "number": 6, "votes": 45, "group":"g2", "postproc":270},
+                { "option": "Option 2", "number": 5, "votes": 23, "group":"g2", "postproc":135}
+                
+            ]
+
+
+        response = self.client.post('/postproc/', data, format='json')
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)  
+~~~
 
 **Método de paridad**
 
