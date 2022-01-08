@@ -14,8 +14,7 @@
 
 ## Enlaces de interés:
 * [repositorio de código](https://github.com/Penyagolosa-3/Decide.git) 
-* [sistema desplegado](https://loquesea.com.es) 
-* [cualquier otro enlace de interés](https://loqueseadeinteres.org) 
+* [sistema desplegado](https://decide-penyagolosa.herokuapp.com/admin/) 
 
 
 
