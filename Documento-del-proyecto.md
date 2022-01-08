@@ -67,6 +67,7 @@ Cambios en el proyecto:
 * Implementar visualización de resultados en diferentes plataformas (Discord y Telegram)
 
 **Algoritmo Ley D'Hont**
+
 `    def dhondt(self, options, seats):
 
         """
