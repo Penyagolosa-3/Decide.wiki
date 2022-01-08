@@ -549,6 +549,288 @@ def test_dhondt(self):
 ~~~
 
 **Método de paridad**
+~~~
+    def paridad(self, options):
+        """
+            * Definicion: Devuelve la lista candidatos intercalando hombres y mujeres si se cumple la paridad
+            * Entrada: Json de la votacion
+            * Salida: Lista de candidatos ordenada si hay paridad, mensaje de error si no hay paridad
+        """
+
+        out = []
+
+        for opt in options:
+            out.append({
+                **opt,
+                'paridad': [],
+            })
+
+        for i in out:
+            escanios = i['postproc']
+            candidatos = i['candidatos']
+            listaH = []
+            listaM = []
+            h = 0
+            m = 0
+            paridad = True
+
+            # Almacenamos en dos listas los hombres y las mujeres
+            for candi in candidatos:
+                if candi['sexo'] == 'hombre':
+                    listaH.append(candi)
+                elif candi['sexo'] == 'mujer':
+                    listaM.append(candi)
+
+            check = self.checkPorcentajeParidad(listaH, listaM)
+
+            if not check:
+                out = {'message': 'No se cumplen los ratios de paridad 60%-40%'}
+                break
+
+            # Recorremos todos los escanios disponibles
+            while escanios > 0:
+                # Si existe paridad en ese momento
+                if paridad:
+                    # Si la cantidad de mujeres incluidas es menor que la cantidad de mujeres
+                    if m < len(listaM):
+                        i['paridad'].append(listaM[m])
+                        m = m + 1
+                    # Si no, se aniade un hombre y se pone la paridad a False
+                    else:
+                        i['paridad'].append(listaH[h])
+                        h = h + 1
+                    paridad = False
+
+                # Si no existe paridad en ese momento
+                else:
+                    # Si el numero de hombres es menor que el numero de hombres en la lista, se aniade un hombre
+                    if h < len(listaH):
+                        i['paridad'].append(listaH[h])
+                        h = h + 1
+                    # En caso contrario, se aniade una mujer y vuelve a existir paridad en la lista
+                    else:
+                        i['paridad'].append(listaM[m])
+                        m = m + 1
+                    paridad = True
+
+                # Cuenta regresiva de los escanios
+                escanios -= 1
+        return out
+
+    def checkPorcentajeParidad(self, hombres, mujeres):
+        """
+            * Definicion: Comprueba si se cumplen los porcentajes minimos de hombres y mujeres
+            * Entrada: Lista de hombres y de mujeres en la votacion
+            * Salida: True si se cumple la paridad, False si no se cumple
+        """
+        total = len(hombres)+len(mujeres)
+
+        porcentajeHombres = len(hombres)/total
+        porcentajeMujeres = len(mujeres)/total
+
+        return not (porcentajeMujeres < 0.4 or porcentajeHombres < 0.4)
+~~~
+* Tests del método de paridad:
+~~~
+    def testParidadError(self):
+        """
+            * Definicion: Test negativo por URL errónea
+            * Entrada: Votacion (Json)
+                - Option: Nombre del partido
+                - Number: Id de la opcion
+                - Votes: Numero de votos de esa votacion
+                - PostProc: Numero de personas que van a ir en la lista una vez aplicada la paridad
+                - Candidatos: Sexo e ID de los candidatos
+            * Salida: Codigo 404
+        """
+        data = {
+            'type': 'PARIDAD',
+            'options': [
+                {'option': 'Partido Unico', 'number': 1, 'votes': 5, 'postproc': 5, 'candidatos': [
+                 {'sexo': 'hombre', 'id': '1'}, {'sexo': 'mujer', 'id': '2'}, {
+                     'sexo': 'hombre', 'id': '3'}, {'sexo': 'mujer', 'id': '4'}, {'sexo': 'mujer', 'id': '5'}
+                 ]}
+            ]
+        }
+
+        response = self.client.post('/postproci/', data, format='json')
+        self.assertEqual(response.status_code, 404)
+~~~
+~~~
+    def testParidadCorrecto(self):
+        """
+            * Definicion: Test positivo para una votacion que cumple la paridad
+            * Entrada: Votacion (Json)
+                - Option: Nombre del partido
+                - Number: Id de la opcion
+                - Votes: Numero de votos de esa votacion
+                - PostProc: Numero de personas que van a ir en la lista una vez aplicada la paridad
+                - Candidatos: Sexo e ID de los candidatos
+            * Salida: Codigo 200 y json de la paridad
+        """
+        data = {
+            'type': 'PARIDAD',
+            'options': [
+                {'option': 'Partido Unico', 'number': 1, 'votes': 5, 'postproc': 5, 'candidatos': [
+                 {'sexo': 'hombre', 'id': '1'}, {'sexo': 'mujer', 'id': '2'}, {
+                     'sexo': 'hombre', 'id': '3'}, {'sexo': 'mujer', 'id': '4'}, {'sexo': 'mujer', 'id': '5'}
+                 ]}
+
+            ]
+        }
+
+
+        expected_result = [
+            {'option': 'Partido Unico', 'number': 1, 'votes': 5, 'postproc': 5, 'candidatos': [
+                {'sexo': 'hombre', 'id': '1'}, {'sexo': 'mujer', 'id': '2'}, {
+                    'sexo': 'hombre', 'id': '3'}, {'sexo': 'mujer', 'id': '4'}, {'sexo': 'mujer', 'id': '5'}
+            ],
+                'paridad': [
+                {'sexo': 'mujer', 'id': '2'}, {'sexo': 'hombre', 'id': '1'}, {
+                    'sexo': 'mujer', 'id': '4'}, {'sexo': 'hombre', 'id': '3'}, {'sexo': 'mujer', 'id': '5'}
+            ]}
+        ]
+
+        response = self.client.post('/postproc/', data, format='json')
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def testParidad1Elemento(self):
+        """
+            * Definicion: Test positivo con solo un candidato de todos los posibles
+            * Entrada: Votacion (Json)
+                - Option: Nombre del partido
+                - Number: Id de la opcion
+                - Votes: Numero de votos de esa votacion
+                - PostProc: Numero de personas que van a ir en la lista una vez aplicada la paridad
+                - Candidatos: Sexo e ID de los candidatos
+            * Salida: Codigo 200 y json de la paridad
+        """
+        data = {
+            'type': 'PARIDAD',
+            'options': [
+                {'option': 'Partido Unico', 'number': 1, 'votes': 5, 'postproc': 1, 'candidatos': [
+                 {'sexo': 'hombre', 'id': '1'}, {'sexo': 'mujer', 'id': '2'}, {
+                     'sexo': 'hombre', 'id': '3'}, {'sexo': 'mujer', 'id': '4'}, {'sexo': 'mujer', 'id': '5'}
+                 ]}
+            ]
+        }
+
+        expected_result = [
+            {'option': 'Partido Unico', 'number': 1, 'votes': 5, 'postproc': 1, 'candidatos': [
+                {'sexo': 'hombre', 'id': '1'}, {'sexo': 'mujer', 'id': '2'}, {
+                    'sexo': 'hombre', 'id': '3'}, {'sexo': 'mujer', 'id': '4'}, {'sexo': 'mujer', 'id': '5'}
+            ],
+                'paridad': [
+                {'sexo': 'mujer', 'id': '2'}
+            ]}
+        ]
+
+        response = self.client.post('/postproc/', data, format='json')
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def testParidadCorrecto2(self):
+        """
+            * Definicion: Test positivo con 2 hombres y 3 mujeres
+            * Entrada: Votacion (Json)
+                - Option: Nombre del partido
+                - Number: Id de la opcion
+                - Votes: Numero de votos de esa votacion
+                - PostProc: Numero de personas que van a ir en la lista una vez aplicada la paridad
+                - Candidatos: Sexo e ID de los candidatos
+            * Salida: Codigo 200 y json de la paridad
+        """
+        data = {
+            'type': 'PARIDAD',
+            'options': [
+                { 'option': 'Partido Unico', 'number': 1, 'votes': 5 , 'postproc': 5, 'candidatos': [
+                 {'sexo':'hombre','id':'1'}
+                ,{'sexo':'hombre','id':'3'}
+                ,{'sexo':'mujer','id':'2'}
+                ,{'sexo':'mujer','id':'4'}
+                ,{'sexo':'mujer','id':'5'}
+                ]}
+            ]
+        }
+
+        expected_result = [
+            { 'option': 'Partido Unico', 'number': 1, 'votes': 5, 'postproc': 5, 'candidatos': [
+                 {'sexo':'hombre','id':'1'}
+                ,{'sexo':'hombre','id':'3'}
+                ,{'sexo':'mujer','id':'2'}
+                ,{'sexo':'mujer','id':'4'}
+                ,{'sexo':'mujer','id':'5'}
+                ],
+                'paridad': [
+                 {'sexo':'mujer','id':'2'}
+                ,{'sexo':'hombre','id':'1'}
+                ,{'sexo':'mujer','id':'4'}
+                ,{'sexo':'hombre','id':'3'}
+                ,{'sexo':'mujer','id':'5'}
+                ]}
+        ]
+        
+        response = self.client.post('/postproc/', data, format='json')
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
+~~~
+    def testParidadCorrecto3(self):
+        """
+            * Definicion: Test positivo con 3 hombres y 2 mujeres
+            * Entrada: Votacion (Json)
+                - Option: Nombre del partido
+                - Number: Id de la opcion
+                - Votes: Numero de votos de esa votacion
+                - PostProc: Numero de personas que van a ir en la lista una vez aplicada la paridad
+                - Candidatos: Sexo e ID de los candidatos
+            * Salida: Codigo 200 y json de la paridad
+        """
+        data = {
+            'type': 'PARIDAD',
+            'options': [
+                { 'option': 'Partido Unico', 'number': 1, 'votes': 5 , 'postproc': 5, 'candidatos': [
+                 {'sexo':'hombre','id':'1'}
+                ,{'sexo':'hombre','id':'2'}
+                ,{'sexo':'hombre','id':'3'}
+                ,{'sexo':'mujer','id':'4'}
+                ,{'sexo':'mujer','id':'5'}
+                ]}
+            ]
+        }
+
+        expected_result = [
+            { 'option': 'Partido Unico', 'number': 1, 'votes': 5, 'postproc': 5, 'candidatos': [
+                 {'sexo':'hombre','id':'1'}
+                ,{'sexo':'hombre','id':'2'}
+                ,{'sexo':'hombre','id':'3'}
+                ,{'sexo':'mujer','id':'4'}
+                ,{'sexo':'mujer','id':'5'}
+                ],
+                'paridad': [
+                 {'sexo':'mujer','id':'4'}
+                ,{'sexo':'hombre','id':'1'}
+                ,{'sexo':'mujer','id':'5'}
+                ,{'sexo':'hombre','id':'2'}
+                ,{'sexo':'hombre','id':'3'}
+                ]}
+        ]
+        
+        response = self.client.post('/postproc/', data, format='json')
+        self.assertEqual(response.status_code, 200)
+
+        values = response.json()
+        self.assertEqual(values, expected_result)
+~~~
 
 **Visualización de información en tiempo real**
 
