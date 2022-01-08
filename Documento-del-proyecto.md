@@ -66,7 +66,17 @@ Cambios en el proyecto:
 * Implementar visualización de gráficas con resultado de las votaciones
 * Implementar visualización de resultados en diferentes plataformas (Discord y Telegram)
 
+**Algoritmo Ley D'Hont**
 
+**Método de recuento borda**
+
+**Método de paridad**
+
+**Visualización de información en tiempo real**
+
+**Visualización de gráficas con resultado de las votaciones**
+
+**Visualización de resultados en diferentes plataformas**
 
 ### Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
