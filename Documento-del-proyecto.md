@@ -49,7 +49,7 @@ Nuestro trabajo consiste en ofrecer nuevas funcionalidades a los subsistemas de 
 * Algoritmo recuento borda (Postprocesado): proceso electoral, cuyo algoritmo consiste en elegir un número n igual o inferior al número de candidatos. Cada elector hace una lista de n candidatos por orden de preferencia. Al primero de la lista se le atribuyen n puntos, al segundo n - 1 y así sucesivamente, hasta el n de la lista al que se asigna 1 punto. El resultado de cada candidato es la suma de los puntos que haya obtenido. Será elegido el o los candidatos que obtengan mayor número de puntos.
 * Mostrar gráficas y estudios de datos (Visualización): Consiste en mostrar gráficamente los resultados de las votaciones para cada una de las distintas opciones permitidas. También se muestra una gráfica donde se pueden observar los resultados de los votos por franjas horarias.
 * Mostrar información relevante en tiempo real (Visualización): A la hora de realizar una votación, se realiza un recuento anónimo  a la opción de la votación y esta información es actualizada en vivo en la interfaz de la visualización de una votación que aún no ha terminado.
-* Implementar visualizaciones para diferentes plataformas (Visualización):
+* Implementar visualizaciones para diferentes plataformas (Visualización): Mostrar los resultados de las votaciones en las plataformas de Telegram y Discord.
 
 ### Descripción del sistema (1.500 palabras aproximadamente)
 Los subsistemas mejorados por nuestro equipo de trabajo son los módulos de postprocesado, que se encarga de traducir una lista de números a un resultado coherente con el tipo de votación una vez se ha realizado el recuento, y el de visualización, que es el último módulo del sistema Decide y que se encarga de coger los datos obtenidos tras el postprocesado y representarlos de una manera gráfica y entendible. Nuestros incrementos han consistido en implementar 3 nuevas funciones de postprocesado e implementar 3 nuevos tipos de visualización de resultados.
@@ -67,6 +67,49 @@ Cambios en el proyecto:
 * Implementar visualización de resultados en diferentes plataformas (Discord y Telegram)
 
 **Algoritmo Ley D'Hont**
+`    def dhondt(self, options, seats):
+
+        """
+            * Definicion: Asigna escaños en las listas electorales
+            * Entrada: Json de la votación asignando los escaños según corresponda
+            * Salida: Lista de la opciones ordenadas según el número de escaños que posean,
+            de mayor a menor
+        """
+
+        #Para cada opcion se le añaden escaños
+        for opt in options:
+            opt['postproc'] = 0
+
+        #Para asignar escaños, se realiza la división entre los vosotros que tiene cada opción y los escaños (inicialmente se divide entre 1)
+        #El mayor cociente se lleva el escaño
+        for i in range(seats):
+            max(options, 
+                key = lambda x : x['votes'] / (x['postproc'] + 1.0))['postproc'] += 1
+
+        #Se ordenan las opciones según los escaños
+        options.sort(key=lambda x: -x['postproc'])
+        out = options
+
+        a = len(options)-1
+        b = 0
+        c = True
+
+        while b < a:
+            if(options[b]['votes'] == options[b+1]['votes'] and options[b]['votes'] == 0):
+                c = True
+            else:
+                c=False
+                break
+            b = b+1
+        
+        if(seats == 0):
+            out = {'message': 'Los escaños son insuficientes'}
+        elif(c == True):
+            out = {'message': 'No hay votos'}
+        elif(len(options) < 2):
+            out = {'message': 'No hay opciones suficientes'}
+
+        return out`
 
 **Método de recuento borda**
 
