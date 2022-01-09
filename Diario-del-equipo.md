@@ -11,11 +11,11 @@
 * [Rodríguez Vidosa, Luis](https://github.com/luirodvid)
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: 2
+* Total de reuniones: 4
 * Total de reuniones presenciales: 0
-* Total de reuniones virtuales: 2
+* Total de reuniones virtuales: 4
 * Total de tiempo empleado en reuniones presenciales: 0
-* Total de tiempo empleado en reuniones virtuales: 5 horas
+* Total de tiempo empleado en reuniones virtuales: 10 horas
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01
