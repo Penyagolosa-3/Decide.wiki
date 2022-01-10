@@ -5,7 +5,7 @@ https://github.com/Penyagolosa-3/Decide/graphs/contributors
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
 [Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan)  | 67 | 26 | 455 | 2 | 4 | Mostrar gráficas y estudios de datos (Visualización) 
-[Díaz Nogales, Daniel](https://github.com/kwertyx)              | HH | 56 | 567 | ZZ | 6 | Mostrar información relevante en tiempo real (Visualización) 
+[Díaz Nogales, Daniel](https://github.com/kwertyx)              | 70 | 56 | 567 | 4 | 6 | Mostrar información relevante en tiempo real (Visualización) 
 [Escobar Ruesga, José Manuel](https://github.com/Jomer1998)     | 65 | 31 | 331 | 6 | 5 | Algoritmo recuento borda (Postprocesado) 
 [Muñiz Valverde, Isaac](https://github.com/isamunbal)           | HH | 34 | 669 | ZZ | 5 | Paridad de resultados (Postprocesado) y Sistema D'Hondt (Postprocesado) 
 [Rodríguez Vidosa, Luis](https://github.com/luirodvid)          | HH | 7 | 154 | ZZ | 1 | Implementar visualizaciones para diferentes plataformas (Visualización) 
