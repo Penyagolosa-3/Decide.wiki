@@ -1029,6 +1029,7 @@ Por último, una vez implementados todos los cambios y comprobando el correcto f
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Para desarrollar este proyecto, todos los miembros han empleado el entorno de desarrollo Visual Studio Code, gestionando el despliegue y el desarrollo del proyecto utilizando el sistema operativo Ubuntu 20.04 a través de distintas vías: máquinas virtuales, instalación nativa, o mediante la característica del Subsistema de Windows para Linux (WSL). Para poder trabajar con el sistema totalmente funcional y realizar el despliegue local de la aplicación, deberemos de llevar a cabo una serie de pasos.
 A contiuación, pueden encontrarse los enlaces de descarga:
+
 [Visual Studio Code](https://code.visualstudio.com/)
 
 [Ubuntu](https://ubuntu.com/download/desktop)
