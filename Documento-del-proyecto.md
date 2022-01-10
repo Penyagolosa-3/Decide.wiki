@@ -1023,6 +1023,7 @@ A continuación se mostrará un ejemplo de proceso llevado a cabo para realizar 
 * Primero se crea la incidencia en el tablero de GitHub, se le asignan las etiquetas correspondientes, la asignación a la persona que tratará la incidencia y el milestone al que pertenece
 * Una vez se empieza a trabajar en la incidencia, se coloca esa incidencia en la columna In Progress del tablero. Una vez finalizado el desarrollo de la incidencia, ésta pasará a la columna Closed. En caso de haber realizado una incidencia de tipo 'documentation', se deberá pasar a la columna Review/QA y la revisará otro miembro del equipo. Una vez que la incidencia haya sido revisada y aprobada por dicho miembro, la tarea se deberá pasar a la columna Closed.
 * Se repiten los pasos 1 y 2 para la realización de los tests asociados a los incrementos funcionales.
+
 Por último, una vez implementados todos los cambios y comprobando el correcto funcionamiento en conjunto, se fusiona la rama develop a la rama master para cerrar el proyecto.
 
 ### Entorno de desarrollo (800 palabras aproximadamente)
