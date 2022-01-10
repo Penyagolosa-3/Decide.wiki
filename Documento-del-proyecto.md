@@ -9,7 +9,7 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 [Escobar Ruesga, José Manuel](https://github.com/Jomer1998)     | 65 | 31 | 331 | 6 | 5 | Algoritmo recuento borda (Postprocesado) 
 [Muñiz Valverde, Isaac](https://github.com/isamunbal)           | 60 | 34 | 669 | 9 | 5 | Paridad de resultados (Postprocesado) y Sistema D'Hondt (Postprocesado) 
 [Rodríguez Vidosa, Luis](https://github.com/luirodvid)          | 60 | 7 | 154 | 2 | 1 | Implementar visualizaciones para diferentes plataformas (Visualización) 
-**TOTAL** | tHH  | tXX | tYY | tZZ | 19 | Incremento 
+**TOTAL** | 322  | 154 | 2176 | 23 | 19 | Incremento 
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
   * Commits: solo contar los commits hechos por miembros del equipo, no lo commits previos
