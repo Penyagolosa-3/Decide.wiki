@@ -1286,6 +1286,18 @@ def test_visualizer(self):
 ~~~
 
 **Visualización de resultados en diferentes plataformas**
+Se ha decidido desarrollar visualizaciones en las plataformas de Telegram y Discord. Para ello, en el caso de Telegram se ha utilizado un bot, creado mediante el bot de telegram BotFather y vinculandose mediante webhook a una vista de la propia plataforma de decide, y recibiendo las peticiones get y procesando las diferentes opciones de texto que le envien por el chat de Telegram. En el caso del Discord se ha utilizado un bot creado mediante Discord Developement Portal y que funciona mediante invitación a un canal de discord y con un gestor de mensajes utilizando las librerias de Discord que funciona similar al bot de Telegram.
+~~~
+
+~~~
+~~~
+
+~~~
+* Tests de visualizer:
+~~~
+
+~~~
+
 
 ### Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
 La herramienta encargada de llevar a cabo el servicio de integración contínua de este proyecto es GitHub Actions, que permite reducir la cadena de acciones necesaria para la ejecución de código. Por lo tanto permite crear workflows que se puede utilizar para compilar, testear y desplegar código, además de darnos la posibilidad de crear flujos de integración y despliegue continuo dentro de nuestro repositorio.
