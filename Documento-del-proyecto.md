@@ -25,6 +25,11 @@ Decidimos integrarnos con otros dos equipos, debido a que queríamos aspirar la 
 * [decide-part-penyagolosa-3](https://github.com/Penyagolosa-3/Decide): Postprocesado y visualización.
 
 La integración se ha llevado a cabo en el siguiente [repositorio de GitHub](https://github.com/Decide-part-Penyagolosa/Decide), realizando las comunicaciones más informales mediante un grupo de WhatsApp, y llevando a cabo las reuniones pertinentes a través de un servidor de Discord. Las tareas de integración continua y despliegue se han repartido entre los grupos que nos integrábamos, resultando en el siguiente [despliegue común en Heroku](https://decide-penyagolosa.herokuapp.com/).
+El superusuario creado para el despliegue común tiene las siguientes credenciales:
+
+- Usuario: testito
+- Correo: zkwertyx@gmail.com
+- Contraseña: .Asdasdasd123.
 
 ## Resumen ejecutivo
 Nuestro trabajo consiste en ofrecer nuevas funcionalidades a los subsistemas de postprocesado de una votación y de visualización. El procedimiento de postprocesado consiste en evaluar los resultados de una votación y asignarle una puntuación a los resultados finales, mientras que el módulo de visualización nos permite visualizar el estado de una votación que no comenzada, en curso o finalizada. El proyecto ha sido dividido en 6 propuestas de cambio principales, una por cada miembro del equipo. Las nuevas implementaciones consisten en lo siguiente:
