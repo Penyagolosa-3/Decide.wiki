@@ -1004,7 +1004,113 @@ def test_visualizer(self):
 Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
 
 ### Entorno de desarrollo (800 palabras aproximadamente)
-debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
+Para desarrollar este proyecto, todos los miembros han empleado el entorno de desarrollo Visual Studio Code, gestionando el despliegue y el desarrollo del proyecto utilizando el sistema operativo Ubuntu 20.04 a través de distintas vías: máquinas virtuales, instalación nativa, o mediante la característica del Subsistema de Windows para Linux (WSL). Para poder trabajar con el sistema totalmente funcional y realizar el despliegue local de la aplicación, deberemos de llevar a cabo una serie de pasos.
+A contiuación, pueden encontrarse los enlaces de descarga:
+[Visual Studio Code](https://code.visualstudio.com/)
+[Ubuntu](https://ubuntu.com/download/desktop)
+[WSL](https://docs.microsoft.com/es-es/windows/wsl/install)
+**Inicio**
+1º) Clonar el repositorio remoto en el equipo.
+~~~
+git clone https://github.com/Penyagolosa-3/Decide.git
+~~~
+2º) Crear un entorno virtual que nos permita desplegar la aplicación de forma local, y activar dicho entorno.
+~~~
+python3 -m venv Entorno
+source Entorno/bin/activate
+~~~
+3º) Abrir la consola de PostgreSQL para crear un usuario y una base de datos.
+~~~
+sudo su - postgres
+$ psql -c "create user decide with password 'decide'"
+$ psql -c "create database decide owner decide"
+$ psql -c "ALTER USER decide CREATEDB;"   # Esto se podrá hacer para otorgar al usuario creado permisos para crear bases de datos
+~~~
+4º) Situados dentro de la carpeta del repositorio local, instalar los paquetes necesarios para correr la aplicación.
+~~~
+pip install -r requirements.txt
+~~~
+5º) Crear un superusuario administrador (situados dentro de la carpeta "decide" del repositorio).
+~~~
+./manage.py createsuperuser
+~~~
+
+**Instalación del ChromeDriver y Selenium**
+~~~
+sudo apt install chromium-browser chromium-chromedriver
+pip install selenium
+~~~
+
+**Instalación de coverage (para la cobertura de los tests)**
+~~~
+pip install coverage
+~~~
+
+**Instalación de Locust (para las pruebas de carga)**
+~~~
+pip install locust
+~~~
+
+**Configuración local de la cuenta de GitHub**
+1º) Crear un par de clave pública y privada SSH, y cargar la clave pública en tu cuenta de GitHub.
+~~~
+ssh-keygen
+# La clave pública se generará en el archivo "/home/usuario/.ssh/id_rsa.pub"
+~~~
+2º) Configurar el nombre de usuario y la dirección de correo de la cuenta de GitHub en el equipo.
+~~~
+git config --global user.name "Your Name"
+git config --global user.email you@example.com
+git commit --amend --reset-author   # Puede ser necesario para guardar esta configuración dentro del repositorio (tras esto, hacer push)
+~~~
+
+**Instalación de Docker**
+~~~
+#Desinstalamos versiones antiguas:
+sudo apt-get remove docker docker-engine docker.io containerd runc
+
+#Instalamos dependencias
+sudo apt-get update
+
+sudo apt-get install \
+    apt-transport-https \
+    ca-certificates \
+    curl \
+    gnupg \
+    lsb-release
+
+# Instalamos llave de cifrado
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
+
+# Añadimos el repositorio
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# Instalamos docker
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io
+
+# Instalamos docker-compose
+sudo apt-get install docker-compose
+
+# Añadimos nuestro usuario al grupo docker
+sudo usermod -aG docker $USER
+newgrp docker
+
+# Tenemos que salir de la sesión y volver a entrar para que los cambios tomen efecto
+~~~
+
+**Instalación de Heroku**
+~~~
+curl https://cli-assets.heroku.com/install.sh | sh
+
+# A continución, hacer login
+heroku login -i    # Pedirá datos de login en la consola
+
+heroku login       # Pedirá datos de login en el navegador
+~~~
 
 
 ### Conclusiones y trabajo futuro
