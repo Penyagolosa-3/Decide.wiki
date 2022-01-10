@@ -168,7 +168,6 @@ RUN pip install -r requirementsDocker.txt
 ## Despliegue
 Una vez realizada las configuraciones oportunas, los últimos pasos a realizar serían:
 ~~~
-heroku create decide
-git push heroku master
+docker-compose up
 ~~~
 
