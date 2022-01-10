@@ -11,11 +11,11 @@
 * [Rodríguez Vidosa, Luis](https://github.com/luirodvid)
 
 # Resumen de total de reuniones empleadas en el equipo
-* Total de reuniones: 4
+* Total de reuniones: 5
 * Total de reuniones presenciales: 0
-* Total de reuniones virtuales: 4
+* Total de reuniones virtuales: 5
 * Total de tiempo empleado en reuniones presenciales: 0
-* Total de tiempo empleado en reuniones virtuales: 10 horas
+* Total de tiempo empleado en reuniones virtuales: 12 horas
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2021-01
@@ -42,5 +42,11 @@
 * Asistentes: todos los miembros del equipo.
 * Acuerdos tomados: 
   * Acuerdo 2022-02-01: Comprobar todas la funcionalidad implementada
-  * Acuerdo 2022-02-01: Comprobar que todos los tests ejecutan correctamente
-  * Acuerdo 2022-03-01: Integrar los subsistemas con el resto de grupos
+  * Acuerdo 2022-02-02: Comprobar que todos los tests ejecutan correctamente
+  * Acuerdo 2022-02-03: Integrar los subsistemas con el resto de grupos
+## ACTA 2022-03
+* Asistentes: todos los miembros del equipo.
+* Acuerdos tomados: 
+  * Acuerdo 2022-03-01: Despliegue definitivo del repositorio de integración en Heroku
+  * Acuerdo 2022-03-02: Finalización de la redacción de documentos
+  * Acuerdo 2022-03-03: Grabación del vídeo de presentación de defensa
