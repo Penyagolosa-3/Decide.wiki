@@ -1001,7 +1001,29 @@ def test_visualizer(self):
 **Visualización de resultados en diferentes plataformas**
 
 ### Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
-Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
+La herramienta encargada de llevar a cabo el servicio de integración contínua de este proyecto es GitHub Actions, que permite reducir la cadena de acciones necesaria para la ejecución de código. Por lo tanto permite crear workflows que se puede utilizar para compilar, testear y desplegar código, además de darnos la posibilidad de crear flujos de integración y despliegue continuo dentro de nuestro repositorio.
+
+Para poder llevar a cabo un análisis continuo de código y del estado de las pruebas, usaremos la herramienta Codacy, que previamente vinculamos a nuestro repositorio de GitHub y que analizará cada una de las ramas cada vez que se realice una pull request.
+
+Una vez que GitHub actions ha ejecutado todos los jobs correctamente, el proceso de continúa para desplegar el código en la herramienta Heroku.
+
+Para el seguimiento de las horas invertidas en el trabajo se ha usado la herramienta Clockify, que es una aplicación simple de seguimiento del tiempo y plantilla de horarios que permite realizar el seguimiento de las horas trabajadas en los proyectos.
+
+Para la comunicación con nuestro propio grupo de trabajo como con los grupos externos se ha utilizado Discord, ques un servicio de mensajería instantánea con chat de voz y video, principalmente por la complicación que tiene hacer una reunión presencial con todos los equipos de trabajo. En esta plataforma hemos realizado varios tipos de reuiniones para abordar el proyecto:
+* Reuniones de planificación: se planifn las tareas a abordar en ese milestone.
+* Reuniones de seguimiento: se expone el trabajo realizado por cada miembro del equipo y lo que falta por hacer, así como se comentan dudas y dificultades encontradas a la hora de realizar una tarea.
+* Reuniones de revisión e integración: se revisa el trabajo realizado en ese milestone y se integra con el trabajo realizado por los otros grupos.
+Además, se ha usado Whatsapp para acordar las fechas de las reuniones a través de Discord y para comentar pequeños cambios o advertencias.
+
+Para realizar la documentación, se ha utilizado la propia wiki del repositorio de GitHub, de forma que cualquier miembro del equipo pueda verla y editarla cuando considere oportuno.
+
+Se ha usado GitHub como sistema de control de versiones para albergar el repositorio y registrar los cambios que se hacían al código. Así, tenemos un control de los commits que nos permite saber el avance de cada miembro en el proyecto y además trabajar de forma simultánea. Para tener una correcta organización, se ha creado una rama por cada miembro del equipo a partir de la rama develop, siendo esta una copia de la rama master. Una vez que el trabajo de todos los miembros del equipo es revisado y unificado en la rama develop, se comprueba que la aplicación funciona correctamente, no se localicen errores y posteriormente, se fusiona con la rama master.
+
+A continuación se mostrará un ejemplo de proceso llevado a cabo para realizar uno de los incrementos funcionales:
+* Primero se crea la incidencia en el tablero de GitHub, se le asignan las etiquetas correspondientes, la asignación a la persona que tratará la incidencia y el milestone al que pertenece
+* Una vez se empieza a trabajar en la incidencia, se coloca esa incidencia en la columna In Progress del tablero. Una vez finalizado el desarrollo de la incidencia, ésta pasará a la columna Closed. En caso de haber realizado una incidencia de tipo 'documentation', se deberá pasar a la columna Review/QA y la revisará otro miembro del equipo. Una vez que la incidencia haya sido revisada y aprobada por dicho miembro, la tarea se deberá pasar a la columna Closed.
+* Se repiten los pasos 1 y 2 para la realización de los tests asociados a los incrementos funcionales.
+Por último, una vez implementados todos los cambios y comprobando el correcto funcionamiento en conjunto, se fusiona la rama develop a la rama master para cerrar el proyecto.
 
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Para desarrollar este proyecto, todos los miembros han empleado el entorno de desarrollo Visual Studio Code, gestionando el despliegue y el desarrollo del proyecto utilizando el sistema operativo Ubuntu 20.04 a través de distintas vías: máquinas virtuales, instalación nativa, o mediante la característica del Subsistema de Windows para Linux (WSL). Para poder trabajar con el sistema totalmente funcional y realizar el despliegue local de la aplicación, deberemos de llevar a cabo una serie de pasos.
