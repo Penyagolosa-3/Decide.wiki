@@ -8,7 +8,7 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 [Díaz Nogales, Daniel](https://github.com/kwertyx)              | 70 | 56 | 567 | 4 | 6 | Mostrar información relevante en tiempo real (Visualización) 
 [Escobar Ruesga, José Manuel](https://github.com/Jomer1998)     | 65 | 31 | 331 | 6 | 5 | Algoritmo recuento borda (Postprocesado) 
 [Muñiz Valverde, Isaac](https://github.com/isamunbal)           | HH | 34 | 669 | ZZ | 5 | Paridad de resultados (Postprocesado) y Sistema D'Hondt (Postprocesado) 
-[Rodríguez Vidosa, Luis](https://github.com/luirodvid)          | HH | 7 | 154 | ZZ | 1 | Implementar visualizaciones para diferentes plataformas (Visualización) 
+[Rodríguez Vidosa, Luis](https://github.com/luirodvid)          | 55 | 7 | 154 | 2 | 1 | Implementar visualizaciones para diferentes plataformas (Visualización) 
 **TOTAL** | tHH  | tXX | tYY | tZZ | 19 | Incremento 
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
