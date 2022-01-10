@@ -9,7 +9,7 @@ Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 [Escobar Ruesga, José Manuel](https://github.com/Jomer1998)     | 65 | 31 | 331 | 6 | 5 | Algoritmo recuento borda (Postprocesado) 
 [Muñiz Valverde, Isaac](https://github.com/isamunbal)           | HH | 34 | 669 | ZZ | 5 | Paridad de resultados (Postprocesado) y Sistema D'Hondt (Postprocesado) 
 [Rodríguez Vidosa, Luis](https://github.com/luirodvid)          | HH | 7 | 154 | ZZ | 1 | Implementar visualizaciones para diferentes plataformas (Visualización) 
-**TOTAL** | tHH  | tXX | tYY | tZZ | 18 | Incremento 
+**TOTAL** | tHH  | tXX | tYY | tZZ | 19 | Incremento 
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
   * Commits: solo contar los commits hechos por miembros del equipo, no lo commits previos
@@ -816,6 +816,293 @@ def test_dhondt(self):
         self.assertEqual(values, expected_result)
 ~~~
 **Visualización de información en tiempo real**
+
+Modelo VotingCount para recuento de votos:
+~~~
+class VotingCount(models.Model):
+    voting = models.ForeignKey(Voting, on_delete=models.CASCADE)
+    option = models.ForeignKey(QuestionOption, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(default=timezone.now)
+~~~
+
+Controladores con cambios para el recuento de votos:
+~~~
+class BoothVotingCountView(APIView):
+    # Descripción: endpoint que inserta un voto en el recuento de votos en vivo de una votación
+    # HTTP method: POST
+    # Entrada:
+    ## option: id de la opción votada
+    ## voting: id de la votación
+    # Salida: ninguna
+    def post(self, request):
+        for data in ['option', 'voting']:
+            if not data in request.data:
+                return Response({}, status=status.HTTP_400_BAD_REQUEST)
+
+        voting_id = int(request.data.get('voting'))
+
+        # Comprobamos que no exista una votación anterior del mismo usuario
+        votes = Vote.objects.filter(voting_id=voting_id, voter_id=request.user.id)
+
+        if len(votes)==0:
+            voting = Voting.objects.get(id=voting_id)
+            option = QuestionOption.objects.get(id=int(request.data.get('option')))
+
+            votingCount = VotingCount(voting = voting, option = option)
+            votingCount.save()
+        else:
+            print('El usuario ya ha votado antes. Omitiendo voto')
+
+        return Response({})
+
+    # Descripción: endpoint que devuelve el recuento de votos en vivo para una votación
+    # HTTP method: GET
+    # Entrada:
+    ## id: id de la votación
+    # Salida: matriz con el fetch de los votos realizados a una votación
+    def get(self, request, voting_id):
+        votingCount = VotingCount.objects.filter(voting_id=voting_id)
+
+        census = Census.objects.filter(voting_id=voting_id)
+
+        votingCount.census = len(census)
+
+        return Response({'votingCount': VotingCountSerializer(votingCount, many=True).data, 'census': len(census)})
+~~~
+
+Serializer
+~~~
+class VotingCountSerializer(serializers.HyperlinkedModelSerializer):
+    class Meta:
+        model = VotingCount
+        fields = ('id', 'voting_id', 'option_id', 'created_at')
+~~~
+
+Vistas
+Registro de recuento de voto en módulo de votación
+~~~
+this.postData('{% url "gateway" "booth" "/votingCount/" %}', {
+                        option: this.selected.toString(),
+                        voting: data.voting
+                    }).then(() => { ... });
+~~~
+
+Visualización en vivo de recuento de votos
+~~~
+            <h2 v-if="!voting.start_date">Votación no comenzada</h2>
+            <div v-else-if="!voting.end_date">
+                Votación en curso: Información en vivo de votos realizados
+                <ul>
+                    <li v-for="opt in voting.question.options" :key="opt.number">[[ opt.option ]]: [[ opt.votingCount ]]</li>
+                </ul>
+
+                Votos totales: <span>[[ totalVotes ]]</span>
+                Censo: <span>[[ census ]]</span>
+                Restante: <span>[[ census - totalVotes ]]</span>
+
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>Opción</th>
+                            <th>Porcentaje</th>
+                            <th>Votos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="opt in voting.question.options" :key="opt.number" :key="opt.number">
+                            <th>[[opt.option]]</th>
+                            <td>[[ (((opt.votingCount ?? 0) * 100)/census) ]]%</td>
+                            <td class="text-muted">[[opt.votingCount ?? 0]]</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th>Votos realizados: [[ totalVotes ]]</th>
+                            <th>Censo: [[ census ]]</th>
+                            <th>Votos restantes: [[ census - totalVotes ]]</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+~~~
+
+Tests
+Recuento en vivo
+~~~
+class BoothTestCase(APITestCase):
+
+    def setUp(self):
+        self.client = APIClient()
+        mods.mock_query(self.client)
+
+        question = Question(desc='qwerty')
+        question.save()
+
+        for i in range(5):
+            self.questionOption = QuestionOption(question=question, option='option {}'.format(i+1))
+            self.questionOption.save()
+
+        self.voting = Voting(name='test voting', question=question)
+        self.voting.save()
+
+        self.votingCount = VotingCount(voting=self.voting, option=self.questionOption)
+        self.votingCount.save()
+
+    def tearDown(self):
+        self.client = None
+
+    # Descripción: Añade una nueva votación a la tabla de Recuento de votaciones
+    # Entrada:
+    ## option: id de la opción votada
+    ## voting: id de la votación
+    # Salida: ninguna
+    def test_addVotingCount(self):
+        # Información que se debe insertar vía POST para una opción y votación
+        data = {
+            'option': self.questionOption.id,
+            'voting': self.voting.id
+        }
+
+        response = self.client.post('/booth/votingCount/', data, format='json')
+
+        # Si en el endpoint se recibe id de opción válido, e id de votación, la respuesta http debería ser 200
+        self.assertEqual(response.status_code, 200)
+
+    # Descripción: Prueba la recolección de recuentos de votos en vivo a través de endpoint
+    # Entrada:
+    ## id: id de la votación
+    # Salida: Matriz con todos los votos realizados a una votación y su opción
+    def test_getVotingCount(self):
+        expected_result = [
+            {
+                'id': self.votingCount.id,
+                'voting_id': self.voting.id,
+                'option_id': self.questionOption.id
+            }
+        ]
+
+        # Se solicita el recuento de votos a la url añadiendo el id de la votación
+        response = self.client.get('/booth/votingCount/'+str(self.voting.id)+'/', format='json')        
+
+
+        # Si en el endpoint se recibe id de opción y de votación, la respuesta http debería ser 200
+        self.assertEqual(response.status_code, 200)
+
+        # Pasamos la respuesta a json y comparamos con la esperada
+        values = response.json()['votingCount']
+        for val in values:
+            val.pop('created_at')
+            
+        self.assertEqual(values, expected_result)
+~~~
+
+Interfaz de votación y recuento en vivo
+~~~
+class LiveVotingCountTestCase(StaticLiveServerTestCase):
+    def setUp(self):
+        self.base = BaseTestCase()
+        self.base.setUp()
+
+        self.voter = User(username='testitoValiente')
+        self.voter.set_password('qwerty')
+        self.voter.is_active = True
+        self.voter.save()
+
+        options = webdriver.ChromeOptions()
+        options.headless = True
+
+        super().setUp()
+
+    def scena(self):
+        voting = self.create_voting()
+
+        c = Census(voter_id=self.voter.id, voting_id=voting.id)
+        c.save()
+
+        return voting
+
+    def tearDown(self):          
+        super().tearDown()
+
+        self.base.tearDown()
+
+    def create_voting(self):
+        q = Question.objects.create(desc='test question')
+        
+        for i in range(5):
+            opt = QuestionOption(question=q, option='option {}'.format(i+1))
+            opt.save()
+        v = Voting(name='test voting', question=q)
+        v.save()
+
+        a, _ = Auth.objects.get_or_create(url=self.live_server_url, defaults={'me': True, 'name': 'test auth'})
+        a.save()
+        v.auths.add(a)
+        v.save()
+
+        v.create_pubkey()
+        v.start_date = timezone.now()
+        v.save()
+
+        return v
+
+    def test_registerVoteCount(self):
+        voting = self.scena()
+
+        votingCount = VotingCount.objects.filter(voting_id=voting.id)
+        first = len(votingCount)
+
+        voter = webdriver.Chrome()
+        voter.get(self.live_server_url+'/booth/'+str(voting.id)+'/')
+        voter.find_element_by_id("username").clear()
+        voter.find_element_by_id("username").send_keys(self.voter.username)
+        voter.find_element_by_id("password").clear()
+        voter.find_element_by_id("password").send_keys("qwerty")
+        voter.find_element_by_xpath("//button[@type='submit']").click()
+        time.sleep(2)
+
+        voter.find_element(by=By.XPATH, value="/html/body/div/div/div/fieldset[1]/div/div/input").click()
+        voter.find_element_by_xpath("//button[@type='button']").click()
+        time.sleep(1)
+        voter.quit()
+        time.sleep(2)
+
+        votingCount = VotingCount.objects.filter(voting_id=voting.id)
+        after = len(votingCount)
+
+        self.assertEqual(first+1, after)
+
+    def test_showLiveVotingCount(self):
+
+        voting = self.scena()
+
+        visualizer = webdriver.Chrome()
+
+        visualizer.get(self.live_server_url+'/visualizer/'+str(voting.id)+'/')
+
+        voter = webdriver.Chrome()
+        voter.get(self.live_server_url+'/booth/'+str(voting.id)+'/')
+        voter.find_element_by_id("username").clear()
+        voter.find_element_by_id("username").send_keys(self.voter.username)
+        voter.find_element_by_id("password").clear()
+        voter.find_element_by_id("password").send_keys("qwerty")
+        voter.find_element_by_xpath("//button[@type='submit']").click()
+        time.sleep(2)
+
+        firstVal = visualizer.find_element(by=By.XPATH, value="//div[@id='app-visualizer']/div/div/table/tbody/tr/td[2]").text
+
+        voter.find_element(by=By.XPATH, value="/html/body/div/div/div/fieldset[1]/div/div/input").click()
+        voter.find_element_by_xpath("//button[@type='button']").click()
+        time.sleep(1)
+        voter.quit()
+        time.sleep(2)
+
+        secondVal = visualizer.find_element(by=By.XPATH, value="//div[@id='app-visualizer']/div/div/table/tbody/tr/td[2]").text
+
+        visualizer.quit()
+
+        self.assertEqual(int(firstVal)+1, int(secondVal))
+~~~
 
 **Visualización de gráficas con resultado de las votaciones**
 
