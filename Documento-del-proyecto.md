@@ -1567,6 +1567,7 @@ heroku login       # Pedirá datos de login en el navegador
 Trabajar con decide nos ha ayudado a poner en práctica las técnicas para gestionar la configuración del proyecto que vemos en teoría. Además al no haber trabajado antes con el framework Django, la realización de las tareas ha implicado un mayor esfuerzo de lo normal, ya que se ha tenido que invertir parte del tiempo en aprender como funciona la aplicación y el framework. Todo esto ha provocado que además de aprender las técnicas de gestión y configuración vistas en clase se haya aprendido mucho sobre programación con Django en Python.
 
 **Mejoras para Decide ** 
+
 La aplicación actualmente tiene una gran funcionalidad, sin embargo si tuvieramos que realizar alguna mejora en el futuro nos centraríamos en los siguientes aspectos:
 * Mostrar las gráficas de los resultados de las votaciones en los bots de Discord y Telegram
 * En la parte de votación, que no se puedan seleccionar múltiples opciones dentro de un mismo grupo de votación dentro del recuento borda
