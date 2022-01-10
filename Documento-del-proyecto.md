@@ -1286,6 +1286,7 @@ def test_visualizer(self):
 ~~~
 
 **Visualización de resultados en diferentes plataformas**
+
 Se ha decidido desarrollar visualizaciones en las plataformas de Telegram y Discord. Para ello, en el caso de Telegram se ha utilizado un bot, creado mediante el bot de telegram BotFather y vinculandose mediante webhook a una vista de la propia plataforma de decide, y recibiendo las peticiones get y procesando las diferentes opciones de texto que le envien por el chat de Telegram. En el caso del Discord se ha utilizado un bot creado mediante Discord Developement Portal y que funciona mediante invitación a un canal de discord y con un gestor de mensajes utilizando las librerias de Discord que funciona similar al bot de Telegram.
 ~~~
 lass VisualizerView(TemplateView):
