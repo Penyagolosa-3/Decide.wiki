@@ -941,6 +941,8 @@ var postproc = voting.postproc;
         }
        });
 ~~~
+* Tests de visualizer:
+~~~
 def test_visualizer(self):
 
         self.voting = self.create_voting()
