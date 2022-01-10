@@ -1423,7 +1423,7 @@ class VisualizerTestCase(VotingTestCase):
 ~~~
 
 
-### Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
+### Visión global del proceso de desarrollo
 La herramienta encargada de llevar a cabo el servicio de integración contínua de este proyecto es GitHub Actions, que permite reducir la cadena de acciones necesaria para la ejecución de código. Por lo tanto permite crear workflows que se puede utilizar para compilar, testear y desplegar código, además de darnos la posibilidad de crear flujos de integración y despliegue continuo dentro de nuestro repositorio.
 
 Para poder llevar a cabo un análisis continuo de código y del estado de las pruebas, usaremos la herramienta Codacy, que previamente vinculamos a nuestro repositorio de GitHub y que analizará cada una de las ramas cada vez que se realice una pull request.
