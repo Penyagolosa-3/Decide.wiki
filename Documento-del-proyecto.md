@@ -1288,13 +1288,136 @@ def test_visualizer(self):
 **Visualización de resultados en diferentes plataformas**
 Se ha decidido desarrollar visualizaciones en las plataformas de Telegram y Discord. Para ello, en el caso de Telegram se ha utilizado un bot, creado mediante el bot de telegram BotFather y vinculandose mediante webhook a una vista de la propia plataforma de decide, y recibiendo las peticiones get y procesando las diferentes opciones de texto que le envien por el chat de Telegram. En el caso del Discord se ha utilizado un bot creado mediante Discord Developement Portal y que funciona mediante invitación a un canal de discord y con un gestor de mensajes utilizando las librerias de Discord que funciona similar al bot de Telegram.
 ~~~
+lass VisualizerView(TemplateView):
+    template_name = 'visualizer/visualizer.html'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        vid = kwargs.get('voting_id', 0)
+
+        try:
+            r = mods.get('voting', params={'id': vid})
+            context['voting'] = json.dumps(r[0])
+        except:
+            raise Http404
+
+        return context
+
+class TelegramBot(View):
+    def post(self, request, *args, **kwargs):
+        t_data = json.loads(request.body)
+        t_message = t_data["message"]
+        t_chat = t_message["chat"]
+
+        try:
+            text = t_message["text"].strip().lower()
+        except Exception as e:
+            return JsonResponse({"ok": "POST request processed"})
+
+        command = text.lstrip("/").split()[0]
+        if command=="start":
+            rtext = "Usa el comando /visualizer <id> - para consultar una votación"
+            self.send_message(rtext, t_chat["id"])
+        if command=="visualizer":
+            votingid = text.lstrip("/").split()[1]
+            if votingid.isnumeric():
+                rtext = self.returndb(votingid)
+            else:
+                rtext = "Por favor introduzca un número valido"
+            self.send_message(rtext, t_chat["id"])
+
+
+
+        return JsonResponse({"ok": "POST request processed"})
+
+    @staticmethod
+    def send_message(message, chat_id):
+        data = {
+            "chat_id": chat_id,
+            "text": message,
+            "parse_mode": "Markdown",
+        }
+        response = requests.post(
+            f"{TELEGRAM_URL}{TELEGRAM_BOT_TOKEN}/sendMessage", data=data
+        )
+
+    @staticmethod
+    def returndb(voting_id):
+        try:
+            r = mods.get('voting', params={'id': voting_id})
+            voting = json.dumps(r[0])
+        except:
+            return "Voto no finalizado"
+        voting = json.loads(voting)
+        text=' La votación "{}" ha tenido los siguientes resultados:\n\n'.format(voting["name"])
+        if voting["postproc"]== None:
+            return ' La votación "{}" no ha hecho el tally.'.format(voting["name"])
+        else:
+            for option in voting["postproc"]:
+                text+= "La opción {} ha recibido {} votos\n".format(option["option"],option["postproc"])        
+        return text
 ~~~
 ~~~
 
+load_dotenv()
+client = discord.Client()
+@client.event
+async def on_message(message):
+    if message.author == client.user:
+        return
+
+    if "!visualizer" == message.content.lower().split()[0]:
+        voting_id = message.content.lower().split()[1]
+        if voting_id.isnumeric():
+            rtext = devuelveBaseDeDatos(voting_id)
+        else:
+            rtext = "Por favor introduzca un número valido"
+        await message.channel.send(rtext)
+    
+def devuelveBaseDeDatos(voting_id):
+    try:
+        r = mods.get('voting', params={'id': voting_id})
+        voting = json.dumps(r[0])
+    except:
+        return "Voto no finalizado"
+    voting = json.loads(voting)
+    text= "El voto {} ha tenido los siguientes resultados:\n\n".format(voting["name"])
+    if voting["postproc"]== None:
+        return ' La votación "{}" no ha hecho el tally.'.format(voting["name"])
+    for option in voting["postproc"]:
+        text+= "La opcion {} ha recibido {} votos\n".format(option["option"],option["postproc"])        
+    return text
+
+client.run(TOKEN)
 ~~~
 * Tests de visualizer:
 ~~~
+class VisualizerTestCase(VotingTestCase):
+
+    def setUp(self):
+        super().setUp()
+
+    def tearDown(self):
+        super().tearDown()
+
+    def voteTallied(self):
+        voting = self.create_voting()
+        self.login()
+        for action in ['start','stop', 'tally']:
+            data = {'action': action}
+            response = self.client.put('/voting/{}/'.format(voting.pk), data, format='json')
+        return voting.pk
+    
+    def test_recibir_votos(self):
+        votingpk = self.voteTallied()
+
+        data = {'update_id': 339892899, 'message': {'message_id': 285, 'from': {'id': 2004953283, 'is_bot': False, 'first_name': 'Lui', 'language_code': 'es'}, 'chat': {'id': 0, 'first_name': 'Lui', 'type': 'private'}, 'date': 1640018166, 'text': '/start', 'entities': [{'offset': 0, 'length': 6, 'type': 'bot_command'}]}}
+        response = self.client.put('/webhooks', data, format='json')
+        self.assertEqual(response.status_code, 301)
+        data2 = {'update_id': 339892900, 'message': {'message_id': 287, 'from': {'id': 2004953283, 'is_bot': False, 'first_name': 'Lui', 'language_code': 'es'}, 'chat': {'id': 0, 'first_name': 'Lui', 'type': 'private'}, 'date': 1640018174, 'text': '/visualizer {}'.format(votingpk), 'entities': [{'offset': 0, 'length': 11, 'type': 'bot_command'}]}}
+        response = self.client.post('/webhooks', data2, format='json')
+        self.assertEqual(response.status_code, 301)
+
 
 ~~~
 
