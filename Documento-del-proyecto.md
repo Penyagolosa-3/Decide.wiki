@@ -818,6 +818,7 @@ def test_dhondt(self):
 **Visualización de información en tiempo real**
 
 **Visualización de gráficas con resultado de las votaciones**
+Para la visualización de datos se ha optado por la biblioteca JavaScript Chart.ja que admite 8 tipos de gráificos. Para generarlos lo primero que hay que hacer es declarar un canvas con un id asociado que posteriormente usaremos para generar el gráfico. Podemos configurar el aspecto y tamaño de los gráficos con la variable options que hemos configurado para que el tamaño de las etiquetas del gráfico y todas las fuentes en general sea mayor y el gráfico sea responsive. 
 ~~~
 <canvas id="myChart" width="100" height="100"></canvas>
     <canvas id="myChart2" width="100" height="100"></canvas>
