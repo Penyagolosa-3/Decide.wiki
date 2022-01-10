@@ -6,11 +6,11 @@
 
 | Miembro | Implicación |
 | ------------- | ------------- |
-| [Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan) | [1-10] |
-| [Díaz Nogales, Daniel](https://github.com/kwertyx) | [1-10] |
-| [Escobar Ruesga, José Manuel](https://github.com/Jomer1998) | [1-10] |
-| [Muñiz Valverde, Isaac](https://github.com/isamunbal) | [1-10] |
-| [Rodríguez Vidosa, Luis](https://github.com/luirodvid) | [1-10] |
+| [Bellido Zancarrón, Luis Miguel](https://github.com/luibelzan) | 10 |
+| [Díaz Nogales, Daniel](https://github.com/kwertyx) | 10 |
+| [Escobar Ruesga, José Manuel](https://github.com/Jomer1998) | 10 |
+| [Muñiz Valverde, Isaac](https://github.com/isamunbal) | 5 |
+| [Rodríguez Vidosa, Luis](https://github.com/luirodvid) | 10 |
 
 ## Enlaces de interés:
 * [repositorio de código](https://github.com/Penyagolosa-3/Decide.git) 
