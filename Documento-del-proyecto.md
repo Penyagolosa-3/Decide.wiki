@@ -26,7 +26,7 @@ Decidimos integrarnos con otros dos equipos, debido a que queríamos aspirar la 
 
 La integración se ha llevado a cabo en el siguiente [repositorio de GitHub](https://github.com/Decide-part-Penyagolosa/Decide), realizando las comunicaciones más informales mediante un grupo de WhatsApp, y llevando a cabo las reuniones pertinentes a través de un servidor de Discord. Las tareas de integración continua y despliegue se han repartido entre los grupos que nos integrábamos, resultando en el siguiente [despliegue común en Heroku](https://decide-penyagolosa.herokuapp.com/).
 
-## Resumen ejecutivo (800 palabras aproximadamente)
+## Resumen ejecutivo
 Nuestro trabajo consiste en ofrecer nuevas funcionalidades a los subsistemas de postprocesado de una votación y de visualización. El procedimiento de postprocesado consiste en evaluar los resultados de una votación y asignarle una puntuación a los resultados finales, mientras que el módulo de visualización nos permite visualizar el estado de una votación que no comenzada, en curso o finalizada. El proyecto ha sido dividido en 6 propuestas de cambio principales, una por cada miembro del equipo. Las nuevas implementaciones consisten en lo siguiente:
 * Paridad de resultados (Postprocesado): este método se encarga de ordenar los resultados teniendo siempre en cuenta que debe haber una proporción entre el 60% y 40% de representación masculina y femenina.
 * Sistema D'Hondt (Postprocesado): Sistema D'Hondt es un método para asignar escaños en las listas electorales. Se caracteriza por dividir sucesivamente los totales de los votos obtenidos por los distintos partidos y asignando los escaños a los promedios más altos.
@@ -35,7 +35,7 @@ Nuestro trabajo consiste en ofrecer nuevas funcionalidades a los subsistemas de 
 * Mostrar información relevante en tiempo real (Visualización): A la hora de realizar una votación, se realiza un recuento anónimo  a la opción de la votación y esta información es actualizada en vivo en la interfaz de la visualización de una votación que aún no ha terminado.
 * Implementar visualizaciones para diferentes plataformas (Visualización): Mostrar los resultados de las votaciones en las plataformas de Telegram y Discord.
 
-### Descripción del sistema (1.500 palabras aproximadamente)
+### Descripción del sistema
 Los subsistemas mejorados por nuestro equipo de trabajo son los módulos de postprocesado, que se encarga de traducir una lista de números a un resultado coherente con el tipo de votación una vez se ha realizado el recuento, y el de visualización, que es el último módulo del sistema Decide y que se encarga de coger los datos obtenidos tras el postprocesado y representarlos de una manera gráfica y entendible. Nuestros incrementos han consistido en implementar 3 nuevas funciones de postprocesado e implementar 3 nuevos tipos de visualización de resultados.
 
 Para el subsistema de postprocesado tanto como para el de visualización nos hemos enfocado principalmente en los componentes "views.py", "models.py" y "test.py". En "views.py" se han implementado las distintas funciones de postprocesado. En "models.py" se ha creado el modelo de VotingCount que se encargaría de contar los votos anónimamente y asignarle una fecha de creación. Por úlitmo, en "test.py" es donde se han implementado las distintas pruebas para comprobar el correcto funcionamiento tanto de las nuevas funcionalidades como de la propia apliación.
@@ -1313,7 +1313,7 @@ A continuación se mostrará un ejemplo de proceso llevado a cabo para realizar 
 
 Por último, una vez implementados todos los cambios y comprobando el correcto funcionamiento en conjunto, se fusiona la rama develop a la rama master para cerrar el proyecto.
 
-### Entorno de desarrollo (800 palabras aproximadamente)
+### Entorno de desarrollo
 Para desarrollar este proyecto, todos los miembros han empleado el entorno de desarrollo Visual Studio Code, gestionando el despliegue y el desarrollo del proyecto utilizando el sistema operativo Ubuntu 20.04 a través de distintas vías: máquinas virtuales, instalación nativa, o mediante la característica del Subsistema de Windows para Linux (WSL). Para poder trabajar con el sistema totalmente funcional y realizar el despliegue local de la aplicación, deberemos de llevar a cabo una serie de pasos.
 A contiuación, pueden encontrarse los enlaces de descarga:
 
