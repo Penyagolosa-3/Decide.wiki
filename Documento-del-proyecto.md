@@ -815,10 +815,184 @@ def test_dhondt(self):
         values = response.json()
         self.assertEqual(values, expected_result)
 ~~~
-
 **Visualización de información en tiempo real**
 
 **Visualización de gráficas con resultado de las votaciones**
+~~~
+<canvas id="myChart" width="100" height="100"></canvas>
+    <canvas id="myChart2" width="100" height="100"></canvas>
+    <canvas id="myChart3" width="100" height="100"></canvas>
+
+    <div id="dateCharts">
+
+    </div>
+    <style>
+        #myChart {
+            width:1800px !important;
+            height:500px !important;
+        }
+        #myChart2 {
+            width:500px !important;
+            height:500px !important;
+        }
+        #myChart3 {
+            width:1000px !important;
+            height:500px !important;
+        }
+    </style>
+~~~
+~~~
+var postproc = voting.postproc;
+        var question = voting.question.desc;
+        var labels = [];
+        var votes = [];
+        var colours = ['rgba(46, 204, 113,1.0)', 'rgba(230, 126, 34,1.0)', 'rgba(155, 89, 182,1.0)',
+         'rgba(241, 196, 15,1.0)', 'rgba(52, 152, 219,1.0)', 'rgba(127, 140, 141,1.0)']
+
+        for(let p of postproc){
+            labels.push(p.option);
+            votes.push(p.votes);
+        }
+        var options = {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    ticks:{
+                        font:{
+                            size:20
+                        }
+                    }
+                },
+                x:{
+                    ticks:{
+                        font:{
+                            size:30
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend:{
+                    labels: {
+                        font:{
+                            size: 30
+                        }
+                    }
+                }
+            }
+        }
+
+
+        var options2 = {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    labels: {
+                        font: {
+                            size: 40
+                        }
+                    }
+                }
+            }
+   }
+
+        var ctx = document.getElementById("myChart").getContext("2d");
+        var myChart = new Chart(ctx, {
+        type:"bar",
+        data:{
+            labels:labels,
+            datasets:[{
+                    label: question,
+                    data:votes,
+                    backgroundColor: colours,
+                    borderColor: colours,
+                    borderWidth: 1
+            }]
+        },
+        options
+       });
+
+       var ctx = document.getElementById("myChart2").getContext("2d");
+        var myChart2 = new Chart(ctx, {
+        type:"pie",
+        data:{
+            labels:labels,
+            datasets:[{
+                    label: question,
+                    data:votes,
+                    backgroundColor: colours,
+            }]
+        },
+        options:{
+            responsive: true,
+            maintainAspectRatio: false,
+            
+            plugins: {
+                legend:{
+                    labels: {
+                        font:{
+                            size: 40
+                        }
+                    }
+                }
+            }
+        }
+       });
+~~~
+def test_visualizer(self):
+
+        self.voting = self.create_voting()
+
+        c = Census(voter_id=self.voter.id, voting_id=self.voting.id)
+        c.save()
+
+        voter = webdriver.Chrome()
+        voter.get(self.live_server_url)
+        voter.get(self.live_server_url+'/booth/'+str(self.voting.id)+'/')
+        voter.find_element_by_id("username").clear()
+        voter.find_element_by_id("username").send_keys(self.voter.username)
+        voter.find_element_by_id("password").clear()
+        voter.find_element_by_id("password").send_keys("qwerty")
+        voter.find_element_by_xpath("//button[@type='submit']").click()
+        time.sleep(2)
+
+        
+        voter.find_element(by=By.XPATH, value="/html/body/div/div/div/fieldset[1]/div/div/input").click()
+        time.sleep(2)
+        voter.find_element_by_xpath("//button[@type='button']").click()
+        time.sleep(2)
+        #voter.quit()
+
+        visualizer = webdriver.Chrome()
+        visualizer.get(self.live_server_url+'/visualizer/'+str(self.voting.id)+'/')
+        time.sleep(2)
+        visualizer.quit()
+
+        voter.get(self.live_server_url+'/admin')
+        voter.find_element_by_id('id_username').send_keys("admin")
+        voter.find_element_by_id('id_password').send_keys("qwerty",Keys.ENTER)
+        time.sleep(2)
+
+        voter.find_element_by_xpath('/html/body/div/div[2]/div[1]/div[10]/table/tbody/tr[2]/th/a').click()
+        time.sleep(2)
+        #Selecciono la votación
+        voter.find_element_by_xpath('/html/body/div/div[3]/div/div/form/div[2]/table/tbody/tr[1]/td[1]/input').click()
+        time.sleep(1)
+        #La detengo
+        voter.find_element_by_xpath('/html/body/div/div[3]/div/div/form/div[1]/label/select/option[4]').click()
+        voter.find_element_by_xpath('/html/body/div/div[3]/div/div/form/div[1]/button').click()
+        time.sleep(3)
+        #Selecciono la votacion y tally
+        voter.find_element_by_xpath('/html/body/div/div[3]/div/div/form/div[2]/table/tbody/tr[1]/td[1]/input').click()
+        time.sleep(1)
+        voter.find_element_by_xpath('/html/body/div/div[3]/div/div/form/div[1]/label/select/option[5]').click()
+        time.sleep(1)
+        voter.find_element_by_xpath('/html/body/div/div[3]/div/div/form/div[1]/button').click()
+        time.sleep(4)
+        voter.quit()
+~~~
 
 **Visualización de resultados en diferentes plataformas**
 
